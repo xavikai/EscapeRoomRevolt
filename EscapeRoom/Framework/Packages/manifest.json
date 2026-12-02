@@ -43,8 +43,8 @@
     "com.unity.modules.vr": "1.0.0",
     "com.unity.modules.wind": "1.0.0",
     "com.unity.modules.xr": "1.0.0",
-    "com.xavikai.revolt.common": "file:../SharedPackages/com.xavikai.revolt.common",
-    "com.xavikai.revolt.survival": "file:../SharedPackages/com.xavikai.revolt.survival",
+    "com.xavikai.revolt.common": "file:../../../SharedPackages/com.xavikai.revolt.common",
+    "com.xavikai.revolt.survival": "file:../../../Survival/SharedPackages/com.xavikai.revolt.survival",
     "com.unity.test-framework": "1.6.0"
   },
   "testables": [

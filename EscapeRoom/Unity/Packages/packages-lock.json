@@ -196,7 +196,7 @@
       "url": "https://packages.unity.com"
     },
     "com.xavikai.revolt.common": {
-      "version": "file:../../Framework/SharedPackages/com.xavikai.revolt.common",
+      "version": "file:../../../SharedPackages/com.xavikai.revolt.common",
       "depth": 0,
       "source": "local",
       "dependencies": {

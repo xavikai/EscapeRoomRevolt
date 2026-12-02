@@ -13,13 +13,13 @@ Obre directament la carpeta del projecte amb Unity **6000.4.9f1**. Cadascuna té
 
 ## Una sola base de codi
 
-`SharedPackages/com.xavikai.revolt.common` conté Core, Player PC/VR, Systems, opcions reutilitzables, UI i plantilles, Bootstrap, Editor i tests. L'Editor compartit ara té assembly pròpia. `SharedPackages/com.xavikai.revolt.survival` conté runtime, UI, Editor i tests Survival. La base comuna no referencia les assemblies Survival.
+La base comuna és a `SharedPackages/com.xavikai.revolt.common` a l’arrel. El mòdul específic és a `Survival/SharedPackages/com.xavikai.revolt.survival`. Les escenes i configuracions són a les carpetes Unity de cada joc.
 
-El manifest d'Escape Room referencia Common amb `file:../../Framework/SharedPackages/com.xavikai.revolt.common`; el de Survival usa `file:../../../EscapeRoom/Framework/SharedPackages/com.xavikai.revolt.common` i també referencia el paquet Survival. Les versions declarades són 0.2.0 i Survival exigeix Common 0.2.0. Les versions externes estan resoltes als locks. Les dependències locals comparteixen la font del mateix repositori: una correcció comuna no s'ha de copiar a dos llocs. No hi ha scripts del framework duplicats dins dels Assets dels consumidors.
+Tots dos projectes Unity apunten al paquet comú de l’arrel. Survival també instal·la el seu paquet local. Cada exportació portable inclou els paquets necessaris dins de `Packages`.
 
 Les rutes `file:` són relatives a la carpeta Packages, segons [la documentació de Unity](https://docs.unity.com/en-us/engine/6000.7/manual/packages-list/dependencies-lp/upm-localpath). Conserva les carpetes `EscapeRoom` i `Survival` en aquesta disposició; per moure un projecte fora del repositori, usa l'exportació autocontinguda.
 
-Els noms públics, namespaces i GUID dels scripts moguts es conserven. Alguns tipus compartits encara es diuen `Systems.Survival` per compatibilitat; això no és una dependència de l'assembly Survival. `SharedPackages/source-map.json` registra els trasllats.
+Els noms públics, namespaces i GUID dels scripts moguts es conserven. Alguns tipus compartits encara es diuen `Systems.Survival` per compatibilitat; això no és una dependència de l'assembly Survival. `EscapeRoom/Framework/SharedPackages/source-map.json` registra els trasllats.
 
 ## Dades i configuració pròpies
 

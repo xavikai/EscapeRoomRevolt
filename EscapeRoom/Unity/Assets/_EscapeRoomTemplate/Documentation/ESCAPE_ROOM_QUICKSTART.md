@@ -2,7 +2,7 @@
 
 **Idioma:** castellano · [català](ESCAPE_ROOM_QUICKSTART.ca.md) · [English](ESCAPE_ROOM_QUICKSTART.en.md) · Recetas paso a paso: [RECETAS.md](RECETAS.md)
 
-Esta guía está dirigida a quien usa el template para crear su propio juego. El alcance de esta edición es **Escape Room para PC y VR con mandos**. Survival Horror sigue en desarrollo y no forma parte de la validación comercial de esta edición. El resultado de las comprobaciones está en [la auditoría](../AUDITORIA_ESCAPE_ROOM_2026-09-09.md); la referencia extensa está en [DOCUMENTACIO_COMPLETA.md](../DOCUMENTACIO_COMPLETA.md).
+Esta guía está dirigida a quien usa el template para crear su propio juego. El alcance de esta edición es **Escape Room para PC y VR con mandos**.
 
 ## 1. Abrir el proyecto y jugar la muestra
 
@@ -18,13 +18,12 @@ El museo PC contiene 13 controladores de puzle (el decimotercero es la sala 14, 
 ## 2. Crear una habitación propia
 
 1. Crea una carpeta propia, por ejemplo `Assets/MyEscapeRoom`, y guarda allí tu escena, datos y arte. Conserva las escenas de muestra como referencia.
-2. Selecciona `Configuration > Use Escape Room Profile`. Los museos incluyen una excepción local de linterna para su demostración de combinación; una escena nueva no hereda esa excepción.
-3. Usa `Setup > Instantiate Game Manager` y el jugador PC, o instancia `Prefabs/Player_VR.prefab`. Debe existir un solo jugador activo de la plataforma elegida. Añade suelo con collider, iluminación y límites físicos.
-4. Crea objetos con el menú `Create`. Mantén componentes, colliders y eventos en la raíz lógica. Cambia el arte bajo `ModelSocket` o el hijo visual indicado por el prefab.
-5. Crea un `PuzzleDefinition` y un `HintData` propios para cada puzle. Asigna la definición al controlador y las pistas a la definición. Escribe pistas graduales: contexto, indicación y solución.
-6. Comprueba IDs: cada entidad persistente debe tener un `SaveId` único. Un `PuzzleDefinition.PersistentId` identifica el puzle al guardar. Duplicar un objeto o una definición puede copiar su ID: revisa y cambia ese ID antes de usar ambas copias juntas. Reutiliza un `InventoryItemData` para varias unidades del mismo ítem; crea otro `ItemId` para otro tipo de objeto.
-7. Añade la escena a la lista de escenas habilitadas de Build Profiles. Configura `Resources/GameFlowSettings.asset`: `First Gameplay Scene` para Nueva partida y `Main Menu Scene` para el retorno al menú. Usa nombres únicos o rutas completas.
-8. Valida la escena y prueba el recorrido de principio a fin, incluido guardar en mitad de cada mecanismo, salir y cargar.
+2. Usa `Setup > Instantiate Game Manager` y el jugador PC, o instancia `Prefabs/Player_VR.prefab`. Debe existir un solo jugador activo de la plataforma elegida. Añade suelo con collider, iluminación y límites físicos.
+3. Crea objetos con el menú `Create`. Mantén componentes, colliders y eventos en la raíz lógica. Cambia el arte bajo `ModelSocket` o el hijo visual indicado por el prefab.
+4. Crea un `PuzzleDefinition` y un `HintData` propios para cada puzle. Asigna la definición al controlador y las pistas a la definición. Escribe pistas graduales: contexto, indicación y solución.
+5. Comprueba IDs: cada entidad persistente debe tener un `SaveId` único. Un `PuzzleDefinition.PersistentId` identifica el puzle al guardar. Duplicar un objeto o una definición puede copiar su ID: revisa y cambia ese ID antes de usar ambas copias juntas. Reutiliza un `InventoryItemData` para varias unidades del mismo ítem; crea otro `ItemId` para otro tipo de objeto.
+6. Añade la escena a la lista de escenas habilitadas de Build Profiles. Configura `Resources/GameFlowSettings.asset`: `First Gameplay Scene` para Nueva partida y `Main Menu Scene` para el retorno al menú. Usa nombres únicos o rutas completas.
+7. Valida la escena y prueba el recorrido de principio a fin, incluido guardar en mitad de cada mecanismo, salir y cargar.
 
 ### Ejemplo: un código que abre una puerta
 
@@ -40,7 +39,7 @@ El museo PC contiene 13 controladores de puzle (el decimotercero es la sala 14, 
 1. En el panel `Project`, crea la ficha de la llave con `Create > Escape Room Framework > Inventory > Item`. Pon un `Item Id` único en minúsculas (por ejemplo `llave_despacho`) y un `Display Name`.
 2. Añade el asset a la lista `Items` de `Assets/_EscapeRoomTemplate/ScriptableObjects/DefaultItemCatalog.asset` para que el inventario y el guardado la reconozcan.
 3. Coloca la llave en la escena con `Escape Room Framework > Create > Interactables > Pickable Item` y arrastra el asset a su campo `Item Data`.
-4. Crea o selecciona la puerta (`Escape Room Framework > Create > Interactables > Door`). En el componente `Door`, marca `Is Locked` y escribe el mismo identificador (`llave_despacho`) en `Required Item Id`.
+4. Crea o selecciona la puerta (`Escape Room Framework > Create > Interactables > Door, Cabinet or Drawer...`). En el componente `Door`, marca `Is Locked` y escribe el mismo identificador (`llave_despacho`) en `Required Item Id`.
 5. Elige `Item Use Policy`: `Offer Compatible` (abre el selector en el HUD al pulsar `E` con la llave en el inventario) o `Auto Use Single` (desbloquea y abre directamente al pulsar `E`). Marca `Consume Required Item` si la llave debe consumirse al abrir.
 6. Prueba intentar abrir sin llave, recoger la llave con `E`, abrir la puerta, guardar con `F5` y cargar con `F9`: la llave recogida no debe reaparecer y la puerta debe conservar su estado.
 
@@ -114,7 +113,6 @@ El paquete Quest de `ReleaseBuilder` arranca directamente en `ShowcaseMuseumVR` 
 | Idiomas | Revisar también notas, prompts, pistas, puzles y finales; el selector de idioma no garantiza que todo contenido propio esté traducido. |
 | Paquete | Mantener `.meta`, escenas, datos, prefabs, shaders, UI y dependencias necesarias. Excluir builds, caches, logs y herramientas MCP de la entrega al comprador. |
 
-No elimines la carpeta Survival de forma aislada para empaquetar: actualmente hay referencias de compilación desde sistemas compartidos. El perfil Escape Room desactiva sus funciones opcionales; separar físicamente esos ensamblados requiere trabajo adicional.
 
 ### Matriz VR que debe rellenarse por dispositivo
 

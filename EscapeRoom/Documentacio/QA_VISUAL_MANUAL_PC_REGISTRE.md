@@ -9,13 +9,13 @@
 | Revisió / ruta EXE / SHA-256 | 0.2.0-pcfix-2026-10-26 / Windows/escaperoom-revolt.exe / a197542ad0d026c5c3bc7aead606b6b0184adad7b4ee3635326c575b25a5b423 |
 | Windows / CPU / GPU i controlador / RAM | |
 | Resolució / escala Windows / finestra o completa / qualitat | |
-| Idioma / dificultat / controls reassignats | |
+| Idioma / controls reassignats | |
 | Dades inicials / ranura de prova / còpia de seguretat | |
 | Carpeta de captures i clips / còpia de Player.log | |
 
 ## Resultats
 
-Aquest registre inclou els casos comuns i els del producte lliurat. C12 necessita els dos paquets; si falta l'altre, registrar BLOQUEJAT. Per a cada ID, escriure observació real, evidència i incidència o motiu de bloqueig/no aplicabilitat.
+Aquest registre inclou els casos comuns i els del producte lliurat. Per a cada ID, escriure observació real, evidència i incidència o motiu de bloqueig/no aplicabilitat.
 
 | Cas | Estat inicial | Observació / evidència / incidència |
 |---|---|---|
@@ -61,7 +61,7 @@ Aquest registre inclou els casos comuns i els del producte lliurat. C12 necessit
 
 ## Decisió de la sessió
 
-- Recompte PASSA / FALLA / BLOQUEJAT / PENDENT / NO APLICA, per producte:
+- Recompte PASSA / FALLA / BLOQUEJAT / PENDENT / NO APLICA:
 - Recorregut completat i configuracions realment provades:
 - Incidències obertes i proves a repetir:
 - Decisió (pendent, rebutjat, acceptat) / persona / data:

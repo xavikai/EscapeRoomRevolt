@@ -2,6 +2,35 @@
 
 All notable changes to Escape Room Revolt are documented here.
 
+## [Unreleased]
+
+## [0.2.4] - 2026-12-02
+
+Release notes: `RELEASE_NOTES_v0.2.4.md`. Updating from 0.2.3: `UPDATE_FROM_0.2.3.ca.md`.
+
+### Added
+
+- Sequence buttons can return immediately, stay pressed, or return when an attempt fails. Press feedback can also drive material emission. A sequence can validate on every step or once the whole attempt is entered.
+- Keypad indicators can target a dedicated material slot on imported meshes. Levers and other stepped rotators accept an authored hinge point.
+
+### Changed
+
+- Sequence and melody share the same creation command and solution. The optional playback button reads the current solution, including repeated notes and randomized order.
+- Doors, cabinet doors and drawers share one creation assistant with hinge and slide presets.
+- Escape Room authoring and documentation show only Escape Room options. Each Unity project resolves its own product dependencies and portable exports embed their local packages.
+- The main-menu and intro setup tools put their scenes beside the active level or startup scene, preserve existing scenes, and set the desktop startup order.
+- Showcase museum follows the merged tools. Room 4 is now **Sequence and melody**: the red, green and blue buttons play a note, use `Sequence Step Button` and stay pressed while the attempt is right (`Release On Wrong Sequence`), and the «Escuchar la melodía» button plays the current solution. The separate melody room 9 is removed and rooms 10–14 move up to 9–13 (PC); the VR museum goes from 13 to 12 rooms. Room 1 (door, cabinet and drawer, all `Door`) and the entrance sign (no Survival Horror) get new wording. Apply it with `Escape Room Framework > Demo > Update Both Museum Scenes (PC + VR)`; `Add or Update Expansion Rooms` and `Add or Update Linked Lights Room` build the new numbering and refuse to run on a museum that still has the old melody room.
+
+### Removed
+
+- Survival Horror leftovers in the Escape Room template: the museum entrance title (also as a localization key), the empty `Demo_HorrorEvent_Whisper` trigger in both museums, the non-existent `Use Escape Room Profile` menu step and sanity/horror wording in the user manuals and quick-start guides, and the Survival section of the manual PC QA guide.
+
+### Documentation
+
+- New step-by-step guide in `EscapeRoom/Documentacio/GuiaNova` (CA/ES/EN/FR/RU): one action per step with an annotated Unity 6000.6.8f1 screenshot, a per-step "done" checkbox, search, and a detailed game-menu section (theme, colours, texts, images, fonts). It replaces `GuiaInteractiva` as the published and downloadable guide; the source and build script are in `GuiaNova/src`.
+- The interactive guide opens with a contents page and runs from project setup through menu, intro, puzzles and build.
+- New "Flashlight" recipe (CA/ES/EN/FR/RU) in the interactive guide and in `RECEPTES.md` / `RECETAS.md` / `RECIPES.md`: placing `Flashlight_Modular`, enabling it per scene with `Scene Feature Override` (the Escape Room profile has `Flashlight` turned off, so without it the flashlight can be picked up but never lights), and the `Equippable Item`, `Flashlight Controller` and `Equipped Model Visibility` fields. New FAQ entry in section 00 for a flashlight that never lights.
+
 ## [0.2.3] - 2026-11-25
 
 Correction release for the class sessions. Release notes: `RELEASE_NOTES_v0.2.3.md`. Updating from 0.2.2: `UPDATE_FROM_0.2.2.ca.md`.

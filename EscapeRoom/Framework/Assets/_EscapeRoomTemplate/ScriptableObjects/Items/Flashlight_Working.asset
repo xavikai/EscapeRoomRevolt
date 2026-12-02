@@ -18,7 +18,7 @@ MonoBehaviour:
     encenderla; pulsa R para consumir unas pilas y recargarla."
   _icon: {fileID: 21300000, guid: e77c650f20de50c4dad77a16469aba6b, type: 3}
   _worldPrefab: {fileID: 2709283103502204016, guid: 5455c721e7e2be84bab3f447d065d0a1, type: 3}
-  _category: 0
+  _category: 4
   _primaryAction: 0
   _isConsumable: 0
   _isStackable: 0

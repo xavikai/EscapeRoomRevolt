@@ -6,4 +6,4 @@ Source code is owned by the shared packages; edit gameplay data and scenes in th
 
 Player settings and save slots are isolated by product name, application identifier and product data namespace. See [product configuration](docs/SEPARACIO_PROJECTES.md) and the [repository guide](../../EscapeRoom/Framework/docs/PROJECTES_INDEPENDENTS.md).
 
-Organització actual: consulta [l’índex del producte](../README.md). El projecte Unity és aquesta carpeta; els paquets canònics són a EscapeRoom/Framework/SharedPackages.
+El mòdul del producte és a [Survival/SharedPackages](../SharedPackages) i la base comuna a [SharedPackages](../../SharedPackages).

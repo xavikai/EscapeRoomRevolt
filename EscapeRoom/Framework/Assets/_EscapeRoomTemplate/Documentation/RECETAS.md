@@ -13,7 +13,7 @@ Las mismas recetas tienen casillas de progreso en la [guía interactiva](https:/
 5. Al quitar elementos, revisa la lista del controlador y actualiza los textos, las pistas y la solución. Empieza una partida nueva para probar. Si quieres experimentar, duplica la escena de prueba desde `Project` antes de editarla.
 
 - Puzles: [Teclado de código](#code) · [Secuencia y melodía](#seq) · [Palancas e interruptores (StatePuzzle)](#state) · [Rodillos numéricos (candado)](#wheels) · [Tuberías](#pipe) · [Rompecabezas deslizante](#slide) · [Circuito de luces](#lights) · [Lanzamiento a dianas](#throw) · [Colocación de piezas](#place) · [Puzles encadenados](#multi)
-- Sistemas de la sala: [Llave que abre una puerta](#key) · [Objetos, inventario, combinación y examen](#items) · [Puertas, cajones y armarios](#doors) · [Pistas y narración](#hints) · [Objetivos y final de partida](#objectives) · [Temporizador y peligro móvil](#hazard) · [Cambio de sala o de escena](#rooms)
+- Sistemas de la sala: [Llave que abre una puerta](#key) · [Objetos, inventario, combinación y examen](#items) · [Linterna](#flashlight) · [Puertas, cajones y armarios](#doors) · [Pistas y narración](#hints) · [Objetivos y final de partida](#objectives) · [Temporizador y peligro móvil](#hazard) · [Cambio de sala o de escena](#rooms)
 
 ## Puzles
 
@@ -30,7 +30,7 @@ Menú: `Escape Room Framework > Create > Puzzles > Keypad Panel` · Sala del mus
 4. En `Project`, abre tu carpeta bajo `Assets`. Haz clic derecho en un espacio vacío y elige `Create > Escape Room Framework > Puzzles > Puzzle Definition`. Llama al asset `Def_sala1_puzle` o usa un nombre fácil de reconocer.
 5. Selecciona la definición en `Project`. En `Inspector`, escribe un `Persistent Id` único, por ejemplo `sala1_teclat` para el teclado de la sala 1. Rellena `Display Name` y `Objective`. Selecciona la raíz del puzle en `Hierarchy` y arrastra el asset desde `Project` a `Definition`, en el componente del puzle en `Inspector`.
 6. Para añadir pistas, haz clic derecho en la misma carpeta de `Project` y elige `Create > Escape Room Framework > Hints > Hint Data`. Selecciona el `Hint Data` y añade los textos a su lista `Hints`. Selecciona la `Puzzle Definition` y arrastra el `Hint Data` de `Project` al campo `Hints` de la definición.
-7. Para abrir una puerta al resolver el puzle, créala desde `Escape Room Framework > Create > Interactables > Door`. En `Hierarchy`, selecciona `NewDoor_Logic` y, en el componente `Door` de `Inspector`, marca `Is Locked`. Coloca la puerta en la escena.
+7. Para abrir una puerta al resolver el puzle, créala desde `Escape Room Framework > Create > Interactables > Door, Cabinet or Drawer...`. En `Hierarchy`, selecciona `NewDoor_Logic` y, en el componente `Door` de `Inspector`, marca `Is Locked`. Coloca la puerta en la escena.
 8. En `Hierarchy`, selecciona la raíz del puzle. Mantén `Ctrl` en Windows o `Cmd` en Mac y pulsa `NewDoor_Logic` para seleccionar ambos. Ejecuta `Escape Room Framework > Create > Puzzles > Link Selected Objects To Puzzle`. Selecciona solo la raíz y comprueba que `On Solved` contiene `Door.Unlock` y `Door.ForceOpen`. Guarda con `Ctrl+S` o `Cmd+S` y entra en `Play`.
 
 **Cómo lo pruebas**
@@ -52,12 +52,12 @@ Menú: `Escape Room Framework > Create > Puzzles > Sequence Puzzle` · Sala del 
 
 1. Ejecuta `Escape Room Framework > Create > Puzzles > Sequence Puzzle`. En `Hierarchy`, abre el triángulo de `NewSequencePuzzle` para ver los tres botones. Selecciona la raíz y despliega `SequencePuzzle > Correct Sequence` en `Inspector`. El orden inicial es `red`, `green`, `blue`.
 2. Para añadir un botón, duplica un botón completo en `Hierarchy` y edita el `Step Id` de su `SequenceStepButton`. En la raíz, añade ese texto a `Correct Sequence`. Para quitar el botón verde, elimina todas las entradas `green` y el objeto `greenButton_Logic` de `Hierarchy`. Para acortar solo la secuencia, quita pasos y deja los botones como opciones. Conserva al menos un paso.
-3. Para una melodía, selecciona cada botón en `Hierarchy`, añade `Audio Source` con `Add Component`, arrastra el clip de `Project` al campo de audio y desmarca `Play On Awake`. En `On Interact Event`, añade una entrada con `+`, arrastra el botón a la entrada y elige `AudioSource > Play`. Conserva la entrada que comunica el paso al puzle.
-4. Para reproducir la melodía de referencia, añade `MelodyPlayer` a la raíz con `Add Component`. En `Notes`, crea una entrada por paso y arrastra el botón correspondiente, en orden. Crea un `Generic Trigger` desde `Create > Interactables`. En su `On Interact Event`, pulsa `+`, arrastra `NewSequencePuzzle` desde `Hierarchy` y elige `MelodyPlayer > Play`. Al quitar pasos, actualiza `Notes`.
+3. Para una melodía, asigna el clip de cada botón a su `Audio Source`. El mismo clip suena al pulsar el botón y al reproducir la pista.
+4. Activa `PlaySequenceClue_Logic` en `Hierarchy`. El botón reproduce `Correct Sequence`, incluidas las repeticiones y el orden aleatorio de la partida.
 5. En `Project`, abre tu carpeta bajo `Assets`. Haz clic derecho en un espacio vacío y elige `Create > Escape Room Framework > Puzzles > Puzzle Definition`. Llama al asset `Def_sala1_puzle` o usa un nombre fácil de reconocer.
 6. Selecciona la definición en `Project`. En `Inspector`, escribe un `Persistent Id` único, por ejemplo `sala1_teclat` para el teclado de la sala 1. Rellena `Display Name` y `Objective`. Selecciona la raíz del puzle en `Hierarchy` y arrastra el asset desde `Project` a `Definition`, en el componente del puzle en `Inspector`.
 7. Para añadir pistas, haz clic derecho en la misma carpeta de `Project` y elige `Create > Escape Room Framework > Hints > Hint Data`. Selecciona el `Hint Data` y añade los textos a su lista `Hints`. Selecciona la `Puzzle Definition` y arrastra el `Hint Data` de `Project` al campo `Hints` de la definición.
-8. Para abrir una puerta al resolver el puzle, créala desde `Escape Room Framework > Create > Interactables > Door`. En `Hierarchy`, selecciona `NewDoor_Logic` y, en el componente `Door` de `Inspector`, marca `Is Locked`. Coloca la puerta en la escena.
+8. Para abrir una puerta al resolver el puzle, créala desde `Escape Room Framework > Create > Interactables > Door, Cabinet or Drawer...`. En `Hierarchy`, selecciona `NewDoor_Logic` y, en el componente `Door` de `Inspector`, marca `Is Locked`. Coloca la puerta en la escena.
 9. En `Hierarchy`, selecciona la raíz del puzle. Mantén `Ctrl` en Windows o `Cmd` en Mac y pulsa `NewDoor_Logic` para seleccionar ambos. Ejecuta `Escape Room Framework > Create > Puzzles > Link Selected Objects To Puzzle`. Selecciona solo la raíz y comprueba que `On Solved` contiene `Door.Unlock` y `Door.ForceOpen`. Guarda con `Ctrl+S` o `Cmd+S` y entra en `Play`.
 
 **Cómo lo pruebas**
@@ -84,7 +84,7 @@ Menú: `Escape Room Framework > Create > Puzzles > State Puzzle` · Sala del mus
 4. En `Project`, abre tu carpeta bajo `Assets`. Haz clic derecho en un espacio vacío y elige `Create > Escape Room Framework > Puzzles > Puzzle Definition`. Llama al asset `Def_sala1_puzle` o usa un nombre fácil de reconocer.
 5. Selecciona la definición en `Project`. En `Inspector`, escribe un `Persistent Id` único, por ejemplo `sala1_teclat` para el teclado de la sala 1. Rellena `Display Name` y `Objective`. Selecciona la raíz del puzle en `Hierarchy` y arrastra el asset desde `Project` a `Definition`, en el componente del puzle en `Inspector`.
 6. Para añadir pistas, haz clic derecho en la misma carpeta de `Project` y elige `Create > Escape Room Framework > Hints > Hint Data`. Selecciona el `Hint Data` y añade los textos a su lista `Hints`. Selecciona la `Puzzle Definition` y arrastra el `Hint Data` de `Project` al campo `Hints` de la definición.
-7. Para abrir una puerta al resolver el puzle, créala desde `Escape Room Framework > Create > Interactables > Door`. En `Hierarchy`, selecciona `NewDoor_Logic` y, en el componente `Door` de `Inspector`, marca `Is Locked`. Coloca la puerta en la escena.
+7. Para abrir una puerta al resolver el puzle, créala desde `Escape Room Framework > Create > Interactables > Door, Cabinet or Drawer...`. En `Hierarchy`, selecciona `NewDoor_Logic` y, en el componente `Door` de `Inspector`, marca `Is Locked`. Coloca la puerta en la escena.
 8. En `Hierarchy`, selecciona la raíz del puzle. Mantén `Ctrl` en Windows o `Cmd` en Mac y pulsa `NewDoor_Logic` para seleccionar ambos. Ejecuta `Escape Room Framework > Create > Puzzles > Link Selected Objects To Puzzle`. Selecciona solo la raíz y comprueba que `On Solved` contiene `Door.Unlock` y `Door.ForceOpen`. Guarda con `Ctrl+S` o `Cmd+S` y entra en `Play`.
 
 **Cómo lo pruebas**
@@ -109,7 +109,7 @@ Menú: `Escape Room Framework > Create > Puzzles > Number Wheels Puzzle` · Sala
 3. En `Project`, abre tu carpeta bajo `Assets`. Haz clic derecho en un espacio vacío y elige `Create > Escape Room Framework > Puzzles > Puzzle Definition`. Llama al asset `Def_sala1_puzle` o usa un nombre fácil de reconocer.
 4. Selecciona la definición en `Project`. En `Inspector`, escribe un `Persistent Id` único, por ejemplo `sala1_teclat` para el teclado de la sala 1. Rellena `Display Name` y `Objective`. Selecciona la raíz del puzle en `Hierarchy` y arrastra el asset desde `Project` a `Definition`, en el componente del puzle en `Inspector`.
 5. Para añadir pistas, haz clic derecho en la misma carpeta de `Project` y elige `Create > Escape Room Framework > Hints > Hint Data`. Selecciona el `Hint Data` y añade los textos a su lista `Hints`. Selecciona la `Puzzle Definition` y arrastra el `Hint Data` de `Project` al campo `Hints` de la definición.
-6. Para abrir una puerta al resolver el puzle, créala desde `Escape Room Framework > Create > Interactables > Door`. En `Hierarchy`, selecciona `NewDoor_Logic` y, en el componente `Door` de `Inspector`, marca `Is Locked`. Coloca la puerta en la escena.
+6. Para abrir una puerta al resolver el puzle, créala desde `Escape Room Framework > Create > Interactables > Door, Cabinet or Drawer...`. En `Hierarchy`, selecciona `NewDoor_Logic` y, en el componente `Door` de `Inspector`, marca `Is Locked`. Coloca la puerta en la escena.
 7. En `Hierarchy`, selecciona la raíz del puzle. Mantén `Ctrl` en Windows o `Cmd` en Mac y pulsa `NewDoor_Logic` para seleccionar ambos. Ejecuta `Escape Room Framework > Create > Puzzles > Link Selected Objects To Puzzle`. Selecciona solo la raíz y comprueba que `On Solved` contiene `Door.Unlock` y `Door.ForceOpen`. Guarda con `Ctrl+S` o `Cmd+S` y entra en `Play`.
 
 **Cómo lo pruebas**
@@ -164,7 +164,7 @@ Menú: `Escape Room Framework > Create > Puzzles > Pipe Puzzle` · Sala del muse
 8. En `Project`, abre tu carpeta bajo `Assets`. Haz clic derecho en un espacio vacío y elige `Create > Escape Room Framework > Puzzles > Puzzle Definition`. Llama al asset `Def_sala1_puzle` o usa un nombre fácil de reconocer.
 9. Selecciona la definición en `Project`. En `Inspector`, escribe un `Persistent Id` único, por ejemplo `sala1_teclat` para el teclado de la sala 1. Rellena `Display Name` y `Objective`. Selecciona la raíz del puzle en `Hierarchy` y arrastra el asset desde `Project` a `Definition`, en el componente del puzle en `Inspector`.
 10. Para añadir pistas, haz clic derecho en la misma carpeta de `Project` y elige `Create > Escape Room Framework > Hints > Hint Data`. Selecciona el `Hint Data` y añade los textos a su lista `Hints`. Selecciona la `Puzzle Definition` y arrastra el `Hint Data` de `Project` al campo `Hints` de la definición.
-11. Para abrir una puerta al resolver el puzle, créala desde `Escape Room Framework > Create > Interactables > Door`. En `Hierarchy`, selecciona `NewDoor_Logic` y, en el componente `Door` de `Inspector`, marca `Is Locked`. Coloca la puerta en la escena.
+11. Para abrir una puerta al resolver el puzle, créala desde `Escape Room Framework > Create > Interactables > Door, Cabinet or Drawer...`. En `Hierarchy`, selecciona `NewDoor_Logic` y, en el componente `Door` de `Inspector`, marca `Is Locked`. Coloca la puerta en la escena.
 12. En `Hierarchy`, selecciona la raíz del puzle. Mantén `Ctrl` en Windows o `Cmd` en Mac y pulsa `NewDoor_Logic` para seleccionar ambos. Ejecuta `Escape Room Framework > Create > Puzzles > Link Selected Objects To Puzzle`. Selecciona solo la raíz y comprueba que `On Solved` contiene `Door.Unlock` y `Door.ForceOpen`. Guarda con `Ctrl+S` o `Cmd+S` y entra en `Play`.
 
 **Cómo lo pruebas**
@@ -189,7 +189,7 @@ Menú: `Escape Room Framework > Create > Puzzles > Sliding Puzzle` · Sala del m
 3. En `Project`, abre tu carpeta bajo `Assets`. Haz clic derecho en un espacio vacío y elige `Create > Escape Room Framework > Puzzles > Puzzle Definition`. Llama al asset `Def_sala1_puzle` o usa un nombre fácil de reconocer.
 4. Selecciona la definición en `Project`. En `Inspector`, escribe un `Persistent Id` único, por ejemplo `sala1_teclat` para el teclado de la sala 1. Rellena `Display Name` y `Objective`. Selecciona la raíz del puzle en `Hierarchy` y arrastra el asset desde `Project` a `Definition`, en el componente del puzle en `Inspector`.
 5. Para añadir pistas, haz clic derecho en la misma carpeta de `Project` y elige `Create > Escape Room Framework > Hints > Hint Data`. Selecciona el `Hint Data` y añade los textos a su lista `Hints`. Selecciona la `Puzzle Definition` y arrastra el `Hint Data` de `Project` al campo `Hints` de la definición.
-6. Para abrir una puerta al resolver el puzle, créala desde `Escape Room Framework > Create > Interactables > Door`. En `Hierarchy`, selecciona `NewDoor_Logic` y, en el componente `Door` de `Inspector`, marca `Is Locked`. Coloca la puerta en la escena.
+6. Para abrir una puerta al resolver el puzle, créala desde `Escape Room Framework > Create > Interactables > Door, Cabinet or Drawer...`. En `Hierarchy`, selecciona `NewDoor_Logic` y, en el componente `Door` de `Inspector`, marca `Is Locked`. Coloca la puerta en la escena.
 7. En `Hierarchy`, selecciona la raíz del puzle. Mantén `Ctrl` en Windows o `Cmd` en Mac y pulsa `NewDoor_Logic` para seleccionar ambos. Ejecuta `Escape Room Framework > Create > Puzzles > Link Selected Objects To Puzzle`. Selecciona solo la raíz y comprueba que `On Solved` contiene `Door.Unlock` y `Door.ForceOpen`. Guarda con `Ctrl+S` o `Cmd+S` y entra en `Play`.
 
 **Cómo lo pruebas**
@@ -214,7 +214,7 @@ Menú: `Escape Room Framework > Create > Puzzles > Linked Lights Puzzle` · Sala
 5. En `Project`, abre tu carpeta bajo `Assets`. Haz clic derecho en un espacio vacío y elige `Create > Escape Room Framework > Puzzles > Puzzle Definition`. Llama al asset `Def_sala1_puzle` o usa un nombre fácil de reconocer.
 6. Selecciona la definición en `Project`. En `Inspector`, escribe un `Persistent Id` único, por ejemplo `sala1_teclat` para el teclado de la sala 1. Rellena `Display Name` y `Objective`. Selecciona la raíz del puzle en `Hierarchy` y arrastra el asset desde `Project` a `Definition`, en el componente del puzle en `Inspector`.
 7. Para añadir pistas, haz clic derecho en la misma carpeta de `Project` y elige `Create > Escape Room Framework > Hints > Hint Data`. Selecciona el `Hint Data` y añade los textos a su lista `Hints`. Selecciona la `Puzzle Definition` y arrastra el `Hint Data` de `Project` al campo `Hints` de la definición.
-8. Para abrir una puerta al resolver el puzle, créala desde `Escape Room Framework > Create > Interactables > Door`. En `Hierarchy`, selecciona `NewDoor_Logic` y, en el componente `Door` de `Inspector`, marca `Is Locked`. Coloca la puerta en la escena.
+8. Para abrir una puerta al resolver el puzle, créala desde `Escape Room Framework > Create > Interactables > Door, Cabinet or Drawer...`. En `Hierarchy`, selecciona `NewDoor_Logic` y, en el componente `Door` de `Inspector`, marca `Is Locked`. Coloca la puerta en la escena.
 9. En `Hierarchy`, selecciona la raíz del puzle. Mantén `Ctrl` en Windows o `Cmd` en Mac y pulsa `NewDoor_Logic` para seleccionar ambos. Ejecuta `Escape Room Framework > Create > Puzzles > Link Selected Objects To Puzzle`. Selecciona solo la raíz y comprueba que `On Solved` contiene `Door.Unlock` y `Door.ForceOpen`. Guarda con `Ctrl+S` o `Cmd+S` y entra en `Play`.
 
 **Cómo lo pruebas**
@@ -240,7 +240,7 @@ Menú: `Escape Room Framework > Create > Puzzles > Throw Puzzle` · Sala del mus
 5. En `Project`, abre tu carpeta bajo `Assets`. Haz clic derecho en un espacio vacío y elige `Create > Escape Room Framework > Puzzles > Puzzle Definition`. Llama al asset `Def_sala1_puzle` o usa un nombre fácil de reconocer.
 6. Selecciona la definición en `Project`. En `Inspector`, escribe un `Persistent Id` único, por ejemplo `sala1_teclat` para el teclado de la sala 1. Rellena `Display Name` y `Objective`. Selecciona la raíz del puzle en `Hierarchy` y arrastra el asset desde `Project` a `Definition`, en el componente del puzle en `Inspector`.
 7. Para añadir pistas, haz clic derecho en la misma carpeta de `Project` y elige `Create > Escape Room Framework > Hints > Hint Data`. Selecciona el `Hint Data` y añade los textos a su lista `Hints`. Selecciona la `Puzzle Definition` y arrastra el `Hint Data` de `Project` al campo `Hints` de la definición.
-8. Para abrir una puerta al resolver el puzle, créala desde `Escape Room Framework > Create > Interactables > Door`. En `Hierarchy`, selecciona `NewDoor_Logic` y, en el componente `Door` de `Inspector`, marca `Is Locked`. Coloca la puerta en la escena.
+8. Para abrir una puerta al resolver el puzle, créala desde `Escape Room Framework > Create > Interactables > Door, Cabinet or Drawer...`. En `Hierarchy`, selecciona `NewDoor_Logic` y, en el componente `Door` de `Inspector`, marca `Is Locked`. Coloca la puerta en la escena.
 9. En `Hierarchy`, selecciona la raíz del puzle. Mantén `Ctrl` en Windows o `Cmd` en Mac y pulsa `NewDoor_Logic` para seleccionar ambos. Ejecuta `Escape Room Framework > Create > Puzzles > Link Selected Objects To Puzzle`. Selecciona solo la raíz y comprueba que `On Solved` contiene `Door.Unlock` y `Door.ForceOpen`. Guarda con `Ctrl+S` o `Cmd+S` y entra en `Play`.
 
 **Cómo lo pruebas**
@@ -272,7 +272,7 @@ Menú: `Escape Room Framework > Create > Puzzles > Placement Puzzle` · Sala del
 4. En `Project`, abre tu carpeta bajo `Assets`. Haz clic derecho en un espacio vacío y elige `Create > Escape Room Framework > Puzzles > Puzzle Definition`. Llama al asset `Def_sala1_puzle` o usa un nombre fácil de reconocer.
 5. Selecciona la definición en `Project`. En `Inspector`, escribe un `Persistent Id` único, por ejemplo `sala1_teclat` para el teclado de la sala 1. Rellena `Display Name` y `Objective`. Selecciona la raíz del puzle en `Hierarchy` y arrastra el asset desde `Project` a `Definition`, en el componente del puzle en `Inspector`.
 6. Para añadir pistas, haz clic derecho en la misma carpeta de `Project` y elige `Create > Escape Room Framework > Hints > Hint Data`. Selecciona el `Hint Data` y añade los textos a su lista `Hints`. Selecciona la `Puzzle Definition` y arrastra el `Hint Data` de `Project` al campo `Hints` de la definición.
-7. Para abrir una puerta al resolver el puzle, créala desde `Escape Room Framework > Create > Interactables > Door`. En `Hierarchy`, selecciona `NewDoor_Logic` y, en el componente `Door` de `Inspector`, marca `Is Locked`. Coloca la puerta en la escena.
+7. Para abrir una puerta al resolver el puzle, créala desde `Escape Room Framework > Create > Interactables > Door, Cabinet or Drawer...`. En `Hierarchy`, selecciona `NewDoor_Logic` y, en el componente `Door` de `Inspector`, marca `Is Locked`. Coloca la puerta en la escena.
 8. En `Hierarchy`, selecciona la raíz del puzle. Mantén `Ctrl` en Windows o `Cmd` en Mac y pulsa `NewDoor_Logic` para seleccionar ambos. Ejecuta `Escape Room Framework > Create > Puzzles > Link Selected Objects To Puzzle`. Selecciona solo la raíz y comprueba que `On Solved` contiene `Door.Unlock` y `Door.ForceOpen`. Guarda con `Ctrl+S` o `Cmd+S` y entra en `Play`.
 
 **Cómo lo pruebas**
@@ -297,7 +297,7 @@ Menú: `Escape Room Framework > Create > Puzzles > Multi-Stage Puzzle` · Sala d
 4. En `Project`, abre tu carpeta bajo `Assets`. Haz clic derecho en un espacio vacío y elige `Create > Escape Room Framework > Puzzles > Puzzle Definition`. Llama al asset `Def_sala1_puzle` o usa un nombre fácil de reconocer.
 5. Selecciona la definición en `Project`. En `Inspector`, escribe un `Persistent Id` único, por ejemplo `sala1_teclat` para el teclado de la sala 1. Rellena `Display Name` y `Objective`. Selecciona la raíz del puzle en `Hierarchy` y arrastra el asset desde `Project` a `Definition`, en el componente del puzle en `Inspector`.
 6. Para añadir pistas, haz clic derecho en la misma carpeta de `Project` y elige `Create > Escape Room Framework > Hints > Hint Data`. Selecciona el `Hint Data` y añade los textos a su lista `Hints`. Selecciona la `Puzzle Definition` y arrastra el `Hint Data` de `Project` al campo `Hints` de la definición.
-7. Para abrir una puerta al resolver el puzle, créala desde `Escape Room Framework > Create > Interactables > Door`. En `Hierarchy`, selecciona `NewDoor_Logic` y, en el componente `Door` de `Inspector`, marca `Is Locked`. Coloca la puerta en la escena.
+7. Para abrir una puerta al resolver el puzle, créala desde `Escape Room Framework > Create > Interactables > Door, Cabinet or Drawer...`. En `Hierarchy`, selecciona `NewDoor_Logic` y, en el componente `Door` de `Inspector`, marca `Is Locked`. Coloca la puerta en la escena.
 8. En `Hierarchy`, selecciona la raíz del puzle. Mantén `Ctrl` en Windows o `Cmd` en Mac y pulsa `NewDoor_Logic` para seleccionar ambos. Ejecuta `Escape Room Framework > Create > Puzzles > Link Selected Objects To Puzzle`. Selecciona solo la raíz y comprueba que `On Solved` contiene `Door.Unlock` y `Door.ForceOpen`. Guarda con `Ctrl+S` o `Cmd+S` y entra en `Play`.
 
 **Cómo lo pruebas**
@@ -320,7 +320,7 @@ Menú: `Create > Escape Room Framework > Inventory > Item` + `Escape Room Framew
 1. **Crea la ficha de la llave (`InventoryItemData`).** En el panel `Project`, entra en tu carpeta bajo `Assets`. Haz clic derecho en un espacio vacío y elige `Create > Escape Room Framework > Inventory > Item`. Llama al asset `Item_LlaveDespacho`. Selecciónalo y, en `Inspector`, escribe en `Item Id` un identificador único en minúsculas y sin espacios, como `clau_despatx` o `llave_despacho`. Rellena `Display Name` (por ejemplo `Llave del despacho`) y `Description`. Si no tienes un icono propio para `Icon`, puedes generarlo automáticamente más tarde con `Escape Room Framework > Maintenance > Generate Missing Item Icons`.
 2. **Registra la llave en el catálogo (`DefaultItemCatalog`).** En el panel `Project`, selecciona `Assets/_EscapeRoomTemplate/ScriptableObjects/DefaultItemCatalog.asset` (el catálogo que usa `InventoryManager` dentro de `GameManager`). En `Inspector`, despliega `Items`, pulsa `+` y arrastra tu asset `Item_LlaveDespacho` desde `Project`. Esto permite que el guardado y la carga reconozcan la llave.
 3. **Coloca la llave en la escena (`Pickable Item`).** En el menú superior ejecuta `Escape Room Framework > Create > Interactables > Pickable Item`. En `Hierarchy`, selecciona `NewPickableItem_Logic` (puedes renombrarlo a `LlaveDespacho_Logic`) y muévelo donde el jugador deba encontrarlo (sobre una mesa, en el suelo o dentro de un cajón). Con `LlaveDespacho_Logic` seleccionado en `Hierarchy`, arrastra el asset `Item_LlaveDespacho` desde `Project` hasta el campo `Item Data` del componente `Pickable Item` en `Inspector`. Deja `Quantity` en `1`.
-4. **Crea la puerta y ciérrala con la llave (`Door`).** En el menú superior ejecuta `Escape Room Framework > Create > Interactables > Door` (o selecciona una puerta, armario o cajón existente). En `Hierarchy`, selecciona `NewDoor_Logic` y mira el componente `Door` en `Inspector`. Marca `Is Locked` y, en el campo `Required Item Id`, escribe exactamente el mismo texto que pusiste en `Item Id` de la llave (`clau_despatx` o `llave_despacho`).
+4. **Crea la puerta y ciérrala con la llave (`Door`).** En el menú superior ejecuta `Escape Room Framework > Create > Interactables > Door, Cabinet or Drawer...` (o selecciona una puerta, armario o cajón existente). En `Hierarchy`, selecciona `NewDoor_Logic` y mira el componente `Door` en `Inspector`. Marca `Is Locked` y, en el campo `Required Item Id`, escribe exactamente el mismo texto que pusiste en `Item Id` de la llave (`clau_despatx` o `llave_despacho`).
 5. **Elige cómo se usa la llave (`Item Use Policy`).** En el mismo componente `Door`, deja `Item Use Policy` en `Offer Compatible` (por defecto: al pulsar `E` ante la puerta cerrada, se abre un selector en el HUD con la llave para confirmar su uso, y la siguiente pulsación de `E` abre la puerta) o cámbialo a `Auto Use Single` si quieres que al pulsar `E` se desbloquee y se abra directamente sin menú cuando el jugador lleva la llave. Marca `Consume Required Item` si la llave debe gastarse, o desmárcalo si sirve para más de una puerta.
 6. **Alternativa con cerradura separada (`Item Receiver`).** Si prefieres una cerradura o pedestal separado donde aparezca el modelo 3D de la llave, ejecuta `Escape Room Framework > Create > Interactables > Item Receiver`. Arrastra `Item_LlaveDespacho` al campo `Required Item` (aquí se arrastra el asset, no el texto) y, en `On Item Accepted`, pulsa `+`, arrastra la puerta desde `Hierarchy` y selecciona `Door.Unlock` (y una segunda fila con `Door.ForceOpen` si quieres que se abra sola).
 
@@ -359,14 +359,39 @@ Menú: `Create > Escape Room Framework > Inventory > Item` · Sala del museo 3
 
 - No reutilices un Item Id para objetos distintos. Para varias unidades del mismo objeto, usa el mismo asset.
 
-<a id="doors"></a>
-### Puertas, cajones y armarios
+<a id="flashlight"></a>
+### Linterna
 
-Menú: `Escape Room Framework > Create > Interactables > Door · Drawer · Cabinet` · Sala del museo 1
+Menú: `Assets/_EscapeRoomTemplate/Prefabs/Survival/Flashlight_Modular · Add Component > Scene Feature Override`
 
 **Pasos**
 
-1. Ejecuta Escape Room Framework > Create > Interactables > Door (o Drawer o Cabinet). Todos usan el componente Door.
+1. **Activa la linterna en la escena.** En el perfil Escape Room la linterna viene desactivada. En `Hierarchy`, haz clic derecho > `Create Empty` y llama al objeto `FuncionesEscena`. En `Inspector`, `Add Component` > `Scene Feature Override` y comprueba que `Enabled Features` es `Flashlight`. Sin este paso la linterna se puede coger, pero nunca se enciende.
+2. **Pon la linterna en la sala.** En `Project`, abre `Assets/_EscapeRoomTemplate/Prefabs/Survival/` y arrastra `Flashlight_Modular` a `Scene`, sobre una mesa o una estantería. La escena debe tener el `Player_PC`: el jugador ya lleva `Equipment Controller` y el punto `EquipmentSocket` donde se coloca la linterna. La carpeta se llama Survival, pero el prefab funciona igual en el Escape Room.
+3. **Revisa `Equippable Item`.** `Equipment Id` = `flashlight` y `Fall When Dropped` activado, para que caiga al suelo cuando la sueltes. `Equipped Local Position`, `Equipped Local Euler Angles` y `Equipped Local Scale` colocan el modelo en la mano.
+4. **Revisa `Flashlight Controller`.** `Battery Mode` = `Auto`: en el Escape Room la batería es ilimitada y no aparece el indicador. Activa `Start Enabled` si quieres que se encienda sola al cogerla. Con `Drains` se descarga y se recarga con R si el inventario tiene el objeto de `Battery Item Id` (`batteries`).
+5. **Revisa `Equipped Model Visibility`.** Con `Hide While Equipped` activado, el modelo se oculta mientras la llevas y solo se ve el haz de luz (la plantilla no tiene manos en primera persona). Desactívalo si quieres ver la linterna en pantalla.
+6. **Ajusta la luz y el modelo.** Selecciona el hijo `LightSocket` y cambia la `Light`: `Intensity` (75), `Range` (18) y `Spot Angle` (62). Para usar un modelo tuyo, sustituye las piezas visuales (`MainBody`, `Head`…) y deja en la raíz el `Rigidbody`, el `Collider` y los componentes.
+
+**Cómo probarlo**
+
+- Pulsa Play: E para cogerla, F para encenderla y apagarla, G para soltarla. Con mando: botón oeste, cruceta abajo y pulsar el stick derecho. En VR se enciende con el botón secundario del mando derecho.
+- Guarda con F5 con la linterna encendida en la mano y carga con F9: debe volver a la mano y en el mismo estado.
+
+**Cuidado con**
+
+- Usa una sola linterna por escena: todas guardan la partida con el mismo identificador.
+- Si se coge pero no se enciende, falta el Scene Feature Override con Flashlight (paso 1).
+- En VR no hay ningún botón asignado para soltarla.
+
+<a id="doors"></a>
+### Puertas, cajones y armarios
+
+Menú: `Escape Room Framework > Create > Interactables > Door, Cabinet or Drawer...` · Sala del museo 1
+
+**Pasos**
+
+1. Ejecuta `Escape Room Framework > Create > Interactables > Door, Cabinet or Drawer...`, elige `Door`, `Cabinet` o `Drawer` en `Shape` y pulsa `Create`. Asigna tu modelo en `Replaceable Model Slot > Model Prefab` y ajusta el `Box Collider`.
 2. Movement Type: Pivot para puertas y armarios (gira sobre Custom Pivot con Open Angle), Slide para cajones (Slide Offset).
 3. Para cerrarla: Is Locked. Con llave: Required Item Id y Consume Required Item. Item Use Policy decide cómo se ofrece la llave (Offer Compatible, Selected Only o Auto Use Single).
 4. Desde un evento puedes llamar a Unlock, Lock, ForceOpen o ForceClose.

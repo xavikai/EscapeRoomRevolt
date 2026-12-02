@@ -2,15 +2,14 @@
 
 **Idioma:** [castellano](UserManual.md) · català · [English](UserManual.en.md)
 
-**Comença aquí:** [guia pràctica d'Escape Room PC/VR](Documentation/ESCAPE_ROOM_QUICKSTART.ca.md), les [receptes pas a pas de cada mecànica](Documentation/RECEPTES.md), desament, preparació VR i matriu d'acceptació. Consulta [l'auditoria del 9 de setembre de 2026](AUDITORIA_ESCAPE_ROOM_2026-09-09.md) per als resultats actuals; l'informe d'agost és històric.
+**Comença aquí:** [guia pràctica d'Escape Room PC/VR](Documentation/ESCAPE_ROOM_QUICKSTART.ca.md), les [receptes pas a pas de cada mecànica](Documentation/RECEPTES.md), desament, preparació VR i matriu d'acceptació.
 
-Aquesta guia cobreix el flux de treball per a dissenyadors. L'arquitectura i les API estan documentades a [PROGRAMMING_GUIDE.md](PROGRAMMING_GUIDE.md). La referència exhaustiva, amb tutorials, exemples i resolució de problemes, és a [DOCUMENTACIO_COMPLETA.md](DOCUMENTACIO_COMPLETA.md). El recorregut històric sala per sala és a [AUDITORIA_ESCAPE_ROOM_2026-08-09.md](AUDITORIA_ESCAPE_ROOM_2026-08-09.md). Per aprendre la plantilla de manera pràctica, obre la guia interactiva [`docs/guia/index.html`](https://github.com/xavikai/EscapeRoomRevolt/releases/download/escaperoom-v0.2.1/guia-escape-room-0.2.1.html) (català, castellà i anglès).
+Aquesta guia cobreix el flux de treball per a dissenyadors. L'arquitectura i les API estan documentades a [PROGRAMMING_GUIDE.md](PROGRAMMING_GUIDE.md). La referència exhaustiva, amb tutorials, exemples i resolució de problemes, és a [DOCUMENTACIO_COMPLETA.md](DOCUMENTACIO_COMPLETA.md). Per aprendre la plantilla de manera pràctica, obre la guia interactiva [`docs/guia/index.html`](https://github.com/xavikai/EscapeRoomRevolt/releases/download/escaperoom-v0.2.1/guia-escape-room-0.2.1.html) (català, castellà i anglès).
 
 ## 1. Menú del framework
 
 Totes les eines compatibles són a `Escape Room Framework`:
 
-- `Configuration`: selecciona el perfil Escape Room, Survival Horror o una combinació personalitzada.
 - `Setup`: instal·la instàncies segures del Game Manager o del jugador i genera les escenes/prefabs de plataforma.
 - `Create`: crea interactuables, puzles, hotspots d'examen, triggers i components de flux sense modificar altres objectes. `Multi-Stage Puzzle` crea un grup de dos puzles físicament separats i visibles; la llista admet tants puzles com calgui i permet acabar-los en ordre lliure o obligatori abans d'activar una única porta o mecanisme. `Number Wheels Puzzle` obre un configurador per triar entre 2 i 8 rodes i definir la combinació. Després es pot redimensionar des de `NumberWheelsPuzzleAuthoring > Rebuild wheels and layout`; la carcassa, el títol, les condicions, els botons i la càmera s'adapten sense perdre la definició ni els esdeveniments del puzle. A PC s'obre la vista enfocada i es fa clic amb el botó esquerre sobre ▲/▼; `E` només obre el panell o actua com a alternativa d'interacció. A VR s'utilitzen els controls ▲/▼ equivalents amb el gallet. A `Create > Flow`, `Moving Hazard (Any Direction)` crea per separat una paret, un sostre, un terra, una plataforma o un volum mòbil entre dos marcadors 3D, mentre que `Game Over Timer (HUD)` crea un límit de temps opcional visible a la interfície. `Pipe Puzzle` encara requereix completar-ne la presentació interactiva.
 - Tant `MovingHazard.StartHazard` com `GameOverTimer.StartTimer` es poden connectar des de l'Inspector a un interruptor (`InteractableTrigger`) o a una zona de pas (`EventTriggerZone`). La zona admet filtre per tag, mode d'un sol ús, esdeveniments d'entrada/sortida i rearmament mitjançant `ResetZone`.
@@ -21,15 +20,9 @@ Totes les eines compatibles són a `Escape Room Framework`:
 
 Els antics generadors destructius i la instal·lació automàtica de paquets ja no formen part del menú.
 
-### Triar el gènere del projecte
+### La llanterna
 
-- `Configuration/Use Escape Room Profile`: manté interacció, inventari, puzles, pistes, objectius, finals, Save/Load, PC i VR. Desactiva i amaga la llanterna, la bateria, l'estabilitat/seny i els esdeveniments de terror.
-- `Configuration/Use Survival Horror Profile`: activa totes les mecàniques comunes i també la llanterna, el seny i els esdeveniments de terror.
-- `Configuration/Use Custom Hybrid Profile`: permet escollir per separat `Flashlight`, `Sanity` i `Horror Events` a `GenreFeatureSettings.asset`.
-
-Les escenes de demostració `ShowcaseMuseum` i `ShowcaseMuseumVR` inclouen una excepció local per a la llanterna, perquè la sala 3 demostra la combinació d'una llanterna buida amb bateries. Per això la llanterna funciona en aquestes escenes fins i tot amb el perfil `Escape Room`; les escenes noves continuen respectant el perfil i no activen la llanterna tret que s'utilitzi `Custom Hybrid`.
-
-El canvi s'aplica en tornar a iniciar Play. Els components opcionals poden continuar presents a escenes i prefabs: el perfil evita que s'executin o apareguin a la UI quan no correspon.
+La llanterna ve desactivada a les escenes noves. Per fer-la servir en una sala, afegeix `Scene Feature Override` a un objecte actiu de l'escena i marca `Flashlight`. Els museus de mostra (`ShowcaseMuseum` i `ShowcaseMuseumVR`) ja ho porten perquè la sala 3 demostra com combinar una llanterna buida amb bateries.
 
 ## 2. Escena jugable
 
@@ -158,9 +151,6 @@ Les notes llegibles (`Is Readable`) utilitzen el lector de text de l'inventari i
 - Q: deixar anar un objecte físic que se sosté.
 - G: deixar anar l'equipament.
 - H: demanar una pista.
-- Alt esquerre + A/D: inclinar-se a Survival Horror.
-- X: mirar enrere a Survival Horror.
-- V mentre corres cap endavant: slide a Survival Horror.
 - Esc: tancar el panell actual o fer pausa.
 - F5/F9: desament/càrrega ràpids.
 
@@ -180,17 +170,9 @@ Els controls principals es poden reassignar durant el joc des de `Ajustes > Cont
 
 El prefab VR el genera la versió instal·lada d'XRI i incorpora adaptadors de mans, hàptics i UI Toolkit 3D. Els models de comandament/mà se substitueixen sota els seus `ModelSocket`.
 
-## 8. Accessibilitat i ritme de terror
+## 8. Accessibilitat
 
-Des del menú de configuració del mateix joc (no de l'Editor), el jugador pot activar:
-
-- reduir centelleigs, tremolor de càmera i sons forts;
-- assistència en persecucions (l'enemic va una mica més lent i oblida abans);
-- reducció de gore, disponible com a opció encara que la plantilla base encara no inclogui contingut de gore.
-
-Cap d'aquestes opcions substitueix la dificultat: són independents, de manera que un jugador pot combinar `Nightmare` amb `chaseAssistance` si ho necessita.
-
-Si afegeixes un `TensionDirector` a l'escena, limita quants esdeveniments de terror es poden disparar seguits (cooldown global i pressupost per finestra de temps), per sobre del cooldown propi de cada esdeveniment. És opcional: sense ell, tot funciona igual que abans.
+A Ajustos es poden activar els subtítols, el mode d’alt contrast i la reducció del balanceig de càmera.
 
 ## 9. Publicació
 

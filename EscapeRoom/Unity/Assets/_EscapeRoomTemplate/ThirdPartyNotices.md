@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-Inventory of every non-authored asset bundled with this template, its origin and its redistribution license. Required before publishing (`P0-005` in `ROADMAP.md`). Entries marked **PENDIENTE** are asset files that exist in the project but whose origin/license could not be determined from the repository alone — they need to be confirmed by the project owner before this document can be considered complete, and the checklist item in `COMMERCIAL_READINESS.md` stays unchecked until then.
+Inventory of third-party assets bundled with this template. Entries marked **PENDIENTE** still require confirmation of their source or license.
 
 ## Audio
 
@@ -36,4 +36,4 @@ El 09/09/2026 se corrigieron nueve referencias al asset de acciones de manos en 
 
 ## Modelos 3D
 
-No se han encontrado modelos `.fbx`/`.obj` de terceros en el proyecto en el momento de este inventario; toda la geometría vista en las escenas de demo (`ShowcaseMuseum`, `SurvivalHorrorDemo`, `LockedOffice`) es geometría primitiva de Unity (`Cube`, `Cylinder`...) usada como *blockout*, marcada explícitamente como sustituible (`Placeholder_ReplaceMe`, `ReplaceableModelSlot`). Si se añade arte final con modelos de terceros, añadir su entrada aquí antes de publicar.
+No se han encontrado modelos `.fbx`/`.obj` de terceros en el proyecto en el momento de este inventario; toda la geometría vista en las escenas de demo (`ShowcaseMuseum`, `LockedOffice`) es geometría primitiva de Unity (`Cube`, `Cylinder`...) usada como *blockout*, marcada explícitamente como sustituible (`Placeholder_ReplaceMe`, `ReplaceableModelSlot`). Si se añade arte final con modelos de terceros, añadir su entrada aquí antes de publicar.

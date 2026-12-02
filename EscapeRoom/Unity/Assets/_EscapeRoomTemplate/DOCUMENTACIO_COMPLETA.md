@@ -1,10 +1,6 @@
-# Escape Room / Survival Horror Framework
+# Escape Room Revolt
 
-> Segona fase implementada: [dos projectes Unity i paquets compartits](../../docs/PROJECTES_INDEPENDENTS.md). El codi canònic és a SharedPackages; les dades editables són a Projects/EscapeRoom i Projects/Survival. Les rutes de codi antigues d'aquesta referència es poden consultar a SharedPackages/source-map.json.
-
-> Arquitectura actualitzada el 25/10/2026: [separació dels productes i contractes comuns](../../docs/SEPARACIO_PROJECTES.md). Survival té assemblies pròpies de runtime, UI, Editor i tests. La base comuna no les referencia; Bootstrap, menú, puzles i pickables usen `GameModules` i contractes compartits. Les opcions reutilitzables viuen a `Systems/Options`, conservant namespaces i GUIDs. Les rutes antigues d'aquesta referència s'han de llegir amb aquest mapa de propietat; l'extracció de paquets i dels dos projectes Unity continua pendent.
-
-> Edició comercial en preparació: Escape Room PC/VR. Comença per la [guia pràctica de mecàniques](Documentation/ESCAPE_ROOM_QUICKSTART.md) i consulta [l'auditoria del 09/09/2026](AUDITORIA_ESCAPE_ROOM_2026-09-09.md). Aquest document conserva també la referència de Survival Horror; no implica que aquest mòdul estigui validat per a aquesta edició. La certificació funcional en visor físic continua pendent.
+> [Guia pràctica per crear i lliurar un Escape Room](Documentation/ESCAPE_ROOM_QUICKSTART.ca.md).
 
 ## Documentació completa de la plantilla
 
@@ -36,8 +32,6 @@ Interfície: UI Toolkit; no es necessita cap `Canvas` per al flux principal.
 14. Combinació, ús contextual i examen 3D
 15. Objectes físics i equipament
 16. Llanterna
-17. Cordura i esdeveniments de terror
-17bis. Referència dels altres mòduls de Survival Horror
 18. Puzles
 19. Pistes progressives
 20. Objectius i final de partida
@@ -57,7 +51,7 @@ Interfície: UI Toolkit; no es necessita cap `Canvas` per al flux principal.
 
 ## 1. Què inclou la plantilla
 
-La plantilla és una base modular per construir jocs d'Escape Room i Survival Horror en primera persona, amb una mateixa lògica reutilitzable a PC i VR.
+La plantilla permet construir jocs d’Escape Room en primera persona amb una lògica comuna per a PC i VR.
 
 ### Mecàniques d'Escape Room
 
@@ -80,24 +74,6 @@ La plantilla és una base modular per construir jocs d'Escape Room i Survival Ho
 - Finals de victòria o derrota configurables.
 - Guardat de l'estat de puzles, portes, inventari, objectius i objectes recollits.
 
-### Mecàniques de Survival Horror
-
-- Llanterna equipable amb càrrega persistent.
-- Consum de bateries des de l'inventari.
-- HUD de bateria només quan la llanterna està equipada.
-- Sistema de cordura amb quatre estats: estable, inquiet, angoixat i crític.
-- Penalització de cordura en errors de puzle.
-- Recuperació passiva configurable.
-- Esdeveniments de terror condicionats per zona, cordura o activació manual.
-- Esdeveniments persistents d'un sol ús o amb cooldown.
-- Subtítols, so i `UnityEvent` per connectar animació, llums o altres efectes.
-- Equipament visible a la mà i possibilitat de deixar-lo anar.
-- Evasió avançada opcional: lean amb col·lisió de càmera, mirada enrere i slide amb postura segura.
-- En VR, lean i mirada enrere físics; slide artificial de Quest desactivat per defecte.
-- Director de tensió opcional: cooldown global, pressupost d'esdeveniments i zones segures per sobre dels triggers individuals.
-- Camera shake i hàptics de tensió lligats a cordura crítica i persecució (el shake es desactiva sol en VR).
-- Opcions d'accessibilitat reals: reducció de destellos, tremolor de càmera i sorolls forts, i assistència en persecucions.
-
 ### Sistemes transversals
 
 - Menú principal, pausa, resultats, crèdits, ajustos i Save/Load amb UI Toolkit.
@@ -108,52 +84,9 @@ La plantilla és una base modular per construir jocs d'Escape Room i Survival Ho
 - Adaptadors de plataforma per evitar dependències directes de PC o d'un visor VR.
 - Eines d'Editor per crear, preparar i validar contingut.
 
-### Perfils de gènere: què s'activa i què s'amaga
+### Llanterna per escena
 
-La plantilla té un únic perfil actiu per projecte, desat a `Resources/GenreFeatureSettings.asset`. Es canvia des de `Escape Room Framework > Configuration` i s'aplica en iniciar la sessió de Play següent.
-
-La base compartida no es pot desactivar mai, perquè és l'esquelet del joc:
-
-| Sistema | Escape Room | Survival Horror | Custom Hybrid |
-|---|---:|---:|---:|
-| Interacció, inventari, examen, notes i objectes físics | Sí | Sí | Sí |
-| Portes, codis, puzles, pistes, objectius, Save/Load i finals | Sí | Sí | Sí |
-| PC, comandament, VR, menús i UI Toolkit | Sí | Sí | Sí |
-
-La resta són **mòduls opcionals**. Cadascun correspon a un flag d'`OptionalGameFeature` i, amb el perfil `Custom Hybrid`, s'activa o es desactiva per separat des de l'Inspector de `GenreFeatureSettings`:
-
-| Flag | Sistema | Escape Room | Survival Horror |
-|---|---|---:|---:|
-| `Flashlight` | Llanterna amb bateria i HUD (`F`/`R`) | Inactiu | Actiu |
-| `Sanity` | Cordura, HUD d'estabilitat i penalització per errors de puzle | Inactiu | Actiu |
-| `HorrorEvents` | Esdeveniments de terror i director de tensió | Inactiu | Actiu |
-| `PlayerVitals` | Vida, dany, mort/respawn i estamina | Inactiu | Actiu |
-| `EnemyAI` | Enemic amb patrulla, visió, oïda i persecució | Inactiu | Actiu |
-| `Hiding` | Amagatalls amb risc d'exposició | Inactiu | Actiu |
-| `NightVision` | Visió nocturna amb càrrega i zoom | Inactiu | Actiu |
-| `Checkpoints` | Punts de control que restauren món i jugador | Inactiu | Actiu |
-| `Traversal` | Saltar, esquivar i passar per forats | Inactiu | Actiu |
-| `EvidenceRecording` | Gravar proves amb càmera (found-footage) | Inactiu | Actiu |
-| `AdvancedEvasion` | Lean, mirada enrere i slide (`Alt + A/D`, `X`, `V`) | Inactiu | Actiu |
-| `AdvancedDoors` | Portes que es poden aguantar, forçar o bloquejar | Inactiu | Actiu |
-
-Consulta la secció 17bis per al funcionament i la configuració de cadascun.
-
-Per crear un Escape Room pur:
-
-1. Selecciona `Escape Room Framework > Configuration > Use Escape Room Profile`.
-2. Inicia Play de nou. El HUD d'`ESTABILIDAD`, la bateria de la llanterna i els controls de llanterna no apareixeran.
-3. Pots conservar els components de Survival Horror als prefabs i escenes: s'autodesactiven, de manera que no cal duplicar contingut.
-
-Les escenes de demostració `ShowcaseMuseum` i `ShowcaseMuseumVR` són una excepció intencionada: contenen una `SceneFeatureOverride` que activa només `Flashlight` perquè la sala 3 demostra la combinació de llanterna buida i bateries. Aquesta excepció no canvia el perfil global ni activa cordura, enemics o altres mecàniques de Survival Horror. Les escenes noves no tenen aquesta excepció i continuen respectant el perfil Escape Room.
-
-Per crear un Survival Horror, selecciona `Use Survival Horror Profile`. S'activen conjuntament llanterna, cordura i esdeveniments de terror.
-
-`Use Custom Hybrid Profile` permet seleccionar individualment `Flashlight`, `Sanity` i `Horror Events` a l'Inspector de `GenreFeatureSettings`. Això permet, per exemple, un Escape Room fosc amb llanterna però sense cordura. `Select Genre Feature Settings` localitza l'asset central.
-
-La separació afecta runtime i interfície, no elimina assets. Així es pot canviar de gènere sense perdre configuració. Els sistemes compartits continuen disponibles als tres perfils.
-
----
+Afegeix `Scene Feature Override` a un objecte actiu de la sala i marca `Flashlight`.
 
 ## 2. Inici ràpid
 
@@ -178,7 +111,6 @@ També pots obrir `ShowcaseMuseum.unity` o `LockedOffice.unity` i prémer Play. 
 2. `MainMenu.unity`
 3. `ShowcaseMuseum.unity`
 4. `LockedOffice.unity`
-5. `SurvivalHorrorDemo.unity`
 6. `VRTemplate.unity`
 7. `ShowcaseMuseumVR.unity`
 8. `LockedOfficeVR.unity`
@@ -316,7 +248,6 @@ Assets/_EscapeRoomTemplate/
 ├── Prefabs/                     GameManager, jugadors i equipament
 ├── Resources/                   Assets carregats per nom en runtime
 ├── Scenes/                      MainMenu i demos
-├── ScriptableObjects/           Items, puzles, pistes i Survival
 ├── Settings/                    URP i RenderTexture d'examen
 ├── Systems/
 │   ├── Equipment/
@@ -324,7 +255,6 @@ Assets/_EscapeRoomTemplate/
 │   ├── Interaction/
 │   ├── Inventory/
 │   ├── Puzzle/
-│   └── Survival/
 └── UI/
     ├── PC/                      Façana/compatibilitat de UI
     └── Toolkit/                 UXML, USS i controladors
@@ -401,7 +331,6 @@ El prefab `GameManager.prefab` conté el `Bootstrapper`. Durant l'arrencada gara
 - `SaveManager`;
 - `GameSettingsService`;
 - `InputRouter`;
-- `SanityController`;
 - `AudioManager`;
 - `HintManager`.
 
@@ -650,7 +579,7 @@ Un accés ràpid guarda l'`ItemId`. Si s'esgota l'última unitat, la referència
 
 ### Flux recomanat per al jugador
 
-1. Recull una evidència amb `E`.
+1. Recull un objecte amb `E`.
 2. Obre l'inventari amb `I`.
 3. Selecciona l'objecte.
 4. Tria l'acció principal de l'objecte o fes servir els botons d'examen, combinació, accés ràpid i deixar a terra segons la configuració.
@@ -734,7 +663,7 @@ Per a equipament, prepara aquests elements:
 1. **Crear les dades de la clau (`InventoryItemData`):** al panell `Project`, fes clic dret a la teva carpeta → `Create > Escape Room Framework > Inventory > Item`. Escriu un `Item Id` únic en minúscules i sense espais (per exemple `clau_despatx`) i un `Display Name`.
 2. **Registrar-la al catàleg (`DefaultItemCatalog`):** obre `Assets/_EscapeRoomTemplate/ScriptableObjects/DefaultItemCatalog.asset` i afegeix l'asset de la clau a la llista `Items` perquè el guardat/càrrega la reconegui.
 3. **Col·locar la clau a l'escena (`Pickable Item`):** executa `Escape Room Framework > Create > Interactables > Pickable Item`, col·loca l'objecte a la sala i arrossega l'asset de la clau al seu camp `Item Data`.
-4. **Tancar la porta amb aquesta clau (`Door`):** executa `Escape Room Framework > Create > Interactables > Door` (o selecciona una porta, calaix o armari existent). Al component `Door` de l'`Inspector`, marca `Is Locked` i escriu el mateix `Item Id` (`clau_despatx`) al camp `Required Item Id`.
+4. **Tancar la porta amb aquesta clau (`Door`):** executa `Escape Room Framework > Create > Interactables > Door, Cabinet or Drawer...` (o selecciona una porta, calaix o armari existent). Al component `Door` de l'`Inspector`, marca `Is Locked` i escriu el mateix `Item Id` (`clau_despatx`) al camp `Required Item Id`.
 5. **Triar com s'aplica la clau (`Item Use Policy`):** amb `Offer Compatible` (per defecte), en prémer `E` davant la porta tancada s'obre el selector del HUD amb la clau per confirmar-la, i el següent `E` obre la porta; amb `Auto Use Single`, en prémer `E` es desbloqueja i s'obre directament. Marca `Consume Required Item` si la clau s'ha de gastar en obrir.
 6. **Alternativa amb pany o pedestal separat (`Item Receiver`):** si vols un receptor a part on aparegui el model 3D de l'objecte, crea'l amb `Escape Room Framework > Create > Interactables > Item Receiver`, arrossega l'asset a `Required Item` i connecta la porta a `On Item Accepted` (`Door.Unlock` i `Door.ForceOpen`).
 
@@ -833,7 +762,6 @@ Quan es deixa anar amb `G`, es restaura al món amb física. Aquesta mateixa rut
 
 La llanterna modular és:
 
-`Assets/_EscapeRoomTemplate/Prefabs/Survival/Flashlight_Modular.prefab`
 
 ### Ús del jugador
 
@@ -867,214 +795,6 @@ El HUD només apareix quan la llanterna està equipada. Mostra:
 
 ---
 
-## 17. Cordura i esdeveniments de terror
-
-### SanityProfile
-
-Defineix:
-
-- valor màxim;
-- recuperació passiva per segon;
-- llindar `Uneasy`;
-- llindar `Distressed`;
-- llindar `Critical`.
-
-Els llindars es normalitzen entre 0 i 1.
-
-### API
-
-```csharp
-SanityController.Instance?.ApplyStress(12f);
-SanityController.Instance?.Recover(8f);
-SanityController.Instance?.SetNormalized(0.5f);
-```
-
-El HUD canvia text i classes USS quan canvia l'etapa. La plantilla no imposa efectes gràfics o d'àudio finals; el projecte pot escoltar `Changed` o `StageChanged` i aplicar postprocess, respiració o al·lucinacions pròpies.
-
-### HorrorEvent
-
-Un `HorrorEventDefinition` defineix:
-
-- ID persistent;
-- nom;
-- subtítol;
-- clip d'àudio;
-- cordura màxima necessària per activar-se;
-- estrès aplicat;
-- si només passa una vegada;
-- cooldown.
-
-`HorrorEventTrigger` admet:
-
-- entrada del jugador en un trigger;
-- creuar un llindar de cordura;
-- `TryTrigger()` manual.
-
-Connecta `_onTriggered` a animacions, canvis de llum, aparicions o portes. El trigger desa si ja s'ha activat.
-
-### Director de tensió (opcional)
-
-Afegeix un `TensionDirector` a l'escena per limitar la freqüència *global* d'esdeveniments de terror, per sobre del cooldown propi de cada `HorrorEventTrigger`. Sense cap `TensionDirector` a l'escena, tot funciona exactament com abans —és un afegit purament opcional, mai obligatori.
-
-Controla tres coses:
-
-- **Cooldown global**: segons mínims entre qualsevol parell d'esdeveniments, encara que siguin triggers diferents.
-- **Pressupost per finestra**: màxim N esdeveniments dins un període de temps mòbil, perquè no s'acumulin sustos seguits.
-- **Zones segures**: un període de silenci garantit després de reaparèixer a un checkpoint. Qualsevol altre sistema pot allargar aquest silenci cridant `TensionDirector.Instance?.SuppressFor(segons)` —per exemple, `ChaseSafeZone` ja ho fa en travessar-la.
-
-No cal connectar-lo a res manualment: `HorrorEventTrigger` ja el consulta sol si en troba un a l'escena.
-
-### Camera shake i hàptics de tensió
-
-`CameraShakeController` (instanciat automàticament pel `Bootstrapper` al jugador) ofereix un shake de càmera additiu, basat en "trauma" (0-1) que es va esvaint sol:
-
-```csharp
-CameraShakeController.Instance?.Shake(.5f);
-```
-
-Ja està connectat a la cordura crítica i a l'entrada en persecució d'un enemic, així que normalment no cal cridar-lo a mà —però qualsevol esdeveniment propi (un ensurt, una trampa) el pot fer servir igual. **Es desactiva sol en VR**: sacsejar la càmera d'un casc és una causa coneguda de mareig, a diferència d'un monitor.
-
-Els mateixos dos punts (cordura crítica i persecució) també disparen un hàptic curt als dos mans del jugador VR via `PlayerPlatformRegistry.Current?.SendHaptic(...)`.
-
-### Accessibilitat horror
-
-`GameSettingsData` inclou aquestes opcions, totes disponibles al menú d'ajustos del joc:
-
-| Opció | Efecte |
-|---|---|
-| `reduceFlashes` | Limita la intensitat de la vinyeta de `SanityFeedbackController`. |
-| `reduceScreenShake` | Capa la intensitat del `CameraShakeController` a un valor baix configurable. |
-| `reduceLoudSounds` | Redueix a la meitat el volum dels esdeveniments de terror i dels "tells" d'àudio de l'IA. |
-| `chaseAssistance` | Alenteix un 15% la velocitat de persecució de l'enemic i n'escurça un 30% la memòria (independent de la dificultat). |
-| `reduceGore` | Es desa i té toggle al menú, però la plantilla base no inclou contingut de gore —és un punt d'integració perquè el contingut que hi afegeixis el consulti. |
-
-Cap d'aquestes opcions substitueix la dificultat: són ortogonals, pensades perquè un jugador pugui jugar en `Nightmare` i encara així activar `chaseAssistance` si li cal per motius d'accessibilitat.
-
----
-
-## 17bis. Referència dels altres mòduls de Survival Horror
-
-Les seccions 16 i 17 cobreixen llanterna, cordura i esdeveniments de terror. Aquesta cobreix la resta de mòduls opcionals de la taula de la secció 1. Tots s'activen o desactiven amb el seu flag a `GenreFeatureSettings`; si el flag està desactivat, el component s'autodesactiva i pots deixar-lo tranquil·lament a l'escena.
-
-### Constants i salut del jugador (`PlayerVitals`)
-
-Flag: `PlayerVitals`. Component al jugador. Gestiona vida i estamina en un sol lloc.
-
-| Camp | Per a què serveix |
-|---|---|
-| `_maxHealth` | Vida màxima |
-| `_damageInvulnerability` | Segons d'immunitat després de rebre un cop, per evitar morir per acumulació instantània |
-| `_deathRespawnDelay` | Espera abans de reaparèixer |
-| `_maxStamina` | Estamina màxima |
-| `_sprintDrainPerSecond` | Consum mentre corres |
-| `_recoveryPerSecond` / `_recoveryDelay` | Ritme i espera de recuperació |
-| `_resumeSprintAt` | Fracció d'estamina necessària per tornar a poder córrer (evita l'esprint intermitent) |
-
-Font de dany habitual: `DamageVolume` (zona que fa mal en entrar-hi o mentre hi ets).
-
-### Enemic (`HorrorEnemyController` + `HorrorEnemyProfile`)
-
-Flag: `EnemyAI`. El comportament viu al **perfil** (`ScriptableObject`), no al component: així pots tenir diversos enemics amb el mateix script i estadístiques diferents, o canviar la dificultat sense tocar l'escena.
-
-Al component configures **on** i **què veu**:
-
-| Camp | Per a què serveix |
-|---|---|
-| `_profile` | El `HorrorEnemyProfile` amb velocitats, rangs i temps |
-| `_eye` | Des d'on calcula la visió (posa'l a l'alçada del cap) |
-| `_patrolPoints` | Ruta de patrulla; si es deixa buit, es queda a la zona |
-| `_visionBlockingMask` | Quines capes tallen la línia de visió |
-| `_traversalDetectionDistance` / `_traversalDetectionRadius` | Com detecta obstacles que pot travessar |
-
-Sistemes que hi interactuen:
-
-- `PlayerVisibility` + `VisibilityZone` — com de visible ets segons on ets i què fas (agachat, amb llanterna encesa, en una zona fosca).
-- `GameplayNoiseEmitter` — el que fa soroll et delata. `GameplayImpactNoiseEmitter` ho aplica als objectes llançats.
-- `ChaseDirector` + `ChaseSafeZone` — controlen el **ritme** de la persecució i defineixen llocs on l'enemic abandona.
-
-### Amagatalls (`HidingSpot`)
-
-Flag: `Hiding`. Posa'l a un armari, sota un llit, etc.
-
-| Camp | Per a què serveix |
-|---|---|
-| `_insideAnchor` / `_exitAnchor` | On es col·loca el jugador a dins i on surt |
-| `_inspectionAnchor` | Des d'on mira l'enemic si ve a inspeccionar |
-| `_kind` | Tipus (armari, sota el llit…) — afecta l'animació i la postura |
-| `_forceCrouchedPose` | Força postura ajupida |
-| `_minimumStayTime` | Evita entrar i sortir en un frame |
-| `_exposureDamage` | Dany si et descobreixen a dins |
-| `_calmBreathingIntensity` | Intensitat de la respiració (feedback de tensió) |
-
-### Visió nocturna (`NightVisionController`)
-
-Flag: `NightVision`. Model de recurs consumible, igual que la llanterna.
-
-| Camp | Per a què serveix |
-|---|---|
-| `_maxCharge` / `_startingCharge01` | Càrrega màxima i inicial |
-| `_drainPerSecond` | Consum mentre està encesa |
-| `_batteryItemId` | `ItemId` de la recàrrega (per defecte `camcorder_battery`) |
-| `_lowThreshold` / `_criticalThreshold` | Llindars d'avís del HUD |
-| `_zoomFieldOfView` | FOV en fer zoom |
-
-### Punts de control (`CheckpointManager` + `CheckpointEntity`)
-
-Flag: `Checkpoints`. `SurvivalCheckpoint` marca el lloc; `CheckpointEntity` marca els objectes que s'han de restaurar. Els `PickableItem` s'hi afegeixen sols quan el flag està actiu.
-
-Diferència important respecte al Save/Load: el checkpoint és **automàtic i de sessió** (tornar enrere en morir); el Save/Load és **explícit i persistent** (secció 21). Conviuen sense trepitjar-se.
-
-### Travessies (`TraversalObstacle`)
-
-Flag: `Traversal`. Saltar una tanca, passar per un forat, esquivar.
-
-| Camp | Per a què serveix |
-|---|---|
-| `_type` | `Vault`, etc. |
-| `_entryAnchor` / `_exitAnchor` | Punts d'entrada i sortida del moviment |
-| `_duration` / `_arcHeight` / `_motionCurve` | Forma i durada del moviment |
-| `_prompt` | Text d'interacció |
-| `_enemyPolicy` | **Clau per al disseny**: si l'enemic pot seguir-te (`RouteAround` el fa donar la volta) |
-| `_onStarted` / `_onCompleted` | `UnityEvent` per encadenar so o animació |
-
-`_enemyPolicy` és el camp que converteix una travessia en una eina d'escapada: una finestra que l'enemic ha de vorejar et dona avantatge.
-
-### Gravació de proves (`CamcorderEvidenceRecorder`)
-
-Flag: `EvidenceRecording`. Mecànica found-footage: apuntar amb la càmera a una prova el temps suficient.
-
-| Camp | Per a què serveix |
-|---|---|
-| `_viewCamera` | Càmera que grava |
-| `_recordingMask` | Capes que es poden gravar |
-| `_rayDistance` | Abast |
-| `_resetProgressWhenReleased` | Si el progrés es perd en deixar de gravar |
-| `_onRecordingStarted` / `_onRecordingStopped` / `_onEvidenceCompleted` | Enganxa-hi so, HUD o objectius |
-
-Dades relacionades: `EvidenceDefinition` (què és cada prova), `RecordableEvidence` (component a l'objecte gravable) i `EvidenceJournal` (registre del que has recollit).
-
-### Evasió avançada (`EvasionController`)
-
-Flag: `AdvancedEvasion`. Lean amb col·lisió de càmera (`Alt + A/D`), mirada enrere (`X`) i slide (`V`).
-
-En VR el lean i la mirada enrere passen a ser **físics** —mous el cos de veritat— i el slide artificial ve desactivat per defecte per confort.
-
-### Consola d'energia (`SurvivalPowerConsole`)
-
-Objectiu de sala típic: restablir el corrent per obrir una porta, fent soroll que atrau l'enemic.
-
-| Camp | Per a què serveix |
-|---|---|
-| `_controlledDoor` | Porta que es desbloqueja |
-| `_readyPrompt` / `_completedPrompt` | Textos abans i després |
-| `_noiseRadius` | Radi del soroll generat: el preu de resoldre-ho |
-
-### Dificultat (`SurvivalDifficultyService` + `SurvivalDifficultyProfile`)
-
-Escala els paràmetres dels sistemes anteriors sense duplicar contingut. És **ortogonal a l'accessibilitat**: un jugador pot jugar en `Nightmare` i tenir igualment activada l'assistència en persecucions.
-
----
-
 ## 18. Puzles
 
 ### Separació dades/lògica
@@ -1086,7 +806,6 @@ Escala els paràmetres dels sistemes anteriors sense duplicar contingut. És **o
 - categoria;
 - objectiu textual;
 - pistes;
-- penalització de cordura per error.
 
 `PuzzleController` conté estat runtime:
 
@@ -1215,7 +934,7 @@ public sealed class PuzlePes : PuzzleController
 }
 ```
 
-`Solve`, `Fail` i `SetInProgress` ja gestionen persistència indirecta, EventBus, pistes, cordura i UnityEvents.
+`Solve`, `Fail` i `SetInProgress` ja gestionen persistència indirecta, EventBus, pistes i UnityEvents.
 
 ---
 
@@ -1234,7 +953,7 @@ Duplica la palanca sencera amb `InteractableCycler`, `SteppedPositioner` i el mo
 
 ### Seqüència i melodia
 
-Per afegir un botó, duplica’l i assigna-li un `Step Id` nou a `SequenceStepButton`, per exemple `yellow`. Revisa que `On Interact Event` cridi `SequenceStepButton.Press` de la còpia i que `Puzzle` apunti al controlador. A `Correct Sequence` introdueix els IDs en ordre. Per allargar-la amb notes repetides pots reutilitzar el mateix ID. Si és musical, assigna el clip a l’`AudioSource` del botó i actualitza `MelodyPlayer > Notes` en el mateix ordre, incloses les repeticions. Desactiva `Randomize Order` si la melodia de referència és fixa.
+Per afegir un botó, duplica’l, assigna-li un `Step Id` i posa’l a `Correct Sequence`. Per fer una melodia, assigna els clips als botons i activa `PlaySequenceClue_Logic`. El mateix ID es pot repetir.
 
 ### Llançament a dianes
 
@@ -1318,7 +1037,6 @@ Fes-ho fora de Play, perquè els canvis de l'escena es conservin.
 | `Category` | `State` | Classifica aquest puzle de rodetes. No canvia les regles ni la solució. |
 | `Objective` | `Troba les tres xifres i obre l'armari.` | Descripció del que ha de fer el jugador. Aquest camp no crea per si sol una missió visible al HUD; els objectius de partida es configuren amb `ObjectiveDefinition` i `ObjectiveManager`. |
 | `Hints` | `Hint_sala1_candau` | Aquí arrossegaràs el Hint Data que crearàs al pas següent. |
-| `Sanity Penalty` | `0` | Penalització enviada als mòduls de joc quan el controlador declara una fallada. No és un temporitzador ni una penalització per cada clic. El seu efecte depèn dels mòduls actius, com Survival. |
 
 El nom del fitxer `Def_sala1_candau` no substitueix el `Persistent Id`: són camps diferents. Si dupliques un puzle per crear-ne un altre independent, duplica també la definició i canvia el Persistent Id de la còpia. Si comparteixen la mateixa definició, comparteixen l'ID i poden confondre el guardat i els objectius que escolten aquest ID. Mantén els IDs estables quan ja proves partides guardades.
 
@@ -1436,7 +1154,7 @@ També pots acabar la partida des de codi:
 ```csharp
 using EscapeRoomRevolt.Core.Flow;
 
-public void MonstreAtrapaJugador(EndingDefinition derrota)
+public void TempsEsgotat(EndingDefinition derrota)
 {
     GameFlowManager.EnsureInstance().FailGame(derrota);
 }
@@ -1577,7 +1295,6 @@ public sealed class GeneradorPersistent : MonoBehaviour, ISaveable
 - examen 3D;
 - subtítols;
 - HUD de llanterna;
-- HUD de cordura.
 
 ### Bloqueig de gameplay
 
@@ -1698,7 +1415,6 @@ Noms que **no** es poden tocar sense actualitzar el C#: `screen-content`, `inven
 
 ## 23. Preparació per a VR
 
-La plantilla inclou una base OpenXR funcional i independent del fabricant. Està configurada per a `Standalone` i `Android`, utilitza XRI 3.3 i manté la lògica d'Escape Room/Survival Horror compartida amb PC. La validació amb el visor final continua sent obligatòria abans de publicar un joc.
 
 ![VRTemplate executada amb XR Interaction Simulator](Documentation/Images/VRTemplate_Runtime.png)
 
@@ -1750,7 +1466,6 @@ Per substituir les mans o afegir un objecte visual, fes-lo fill del `ModelSocket
 - `snapTurnAmount`: graus per gir;
 - `continuousTurnSpeed`: velocitat angular.
 
-`VRComfortController` aplica el perfil als providers XRI. També és la ruta comuna perquè amagatalls, pausa o respawn bloquegin/restaurin la locomoció sense dependre de `PlayerMovement`.
 
 Si el sample "Tunneling Vignette" d'XRI Starter Assets està importat, `Setup > Create or Update VR Player Prefab` l'instal·la automàticament davant la càmera i el connecta al moviment i gir continus (el teleport i el snap-turn ja són instantanis, no els cal). Redueix el camp de visió breument durant el moviment continu per mitigar el mareig; si el sample no està importat, es queda desactivat sense error.
 
@@ -1801,21 +1516,8 @@ La configuració final ha de validar:
 | Pausa | menú de la mà dreta |
 | Inventari | menú de la mà esquerra |
 | Llanterna | botó secundari dret |
-| Camcorder | botó secundari esquerre |
-| Visió nocturna | clic de l'stick dret |
-| Recarregar camcorder | clic de l'stick esquerre |
 
 La locomoció, teleport, gir, select i UI utilitzen `XRI Default Input Actions` dels Starter Assets. Les accions de gameplay anteriors utilitzen `EscapeRoomInputActions.inputactions`.
-
-### Checkpoints i amagatalls
-
-`VRPlayerPlatformAdapter.TeleportRig` mou l'origen de tracking mantenint el desplaçament físic del cap. `CheckpointManager` i `HidingSpot` detecten automàticament si el jugador és PC o VR:
-
-- PC: congelen `PlayerMovement` i mouen el `CharacterController`;
-- VR: bloquegen els providers de locomoció i mouen l'`XROrigin`;
-- en sortir o fer respawn, restauren locomoció i vitals.
-
-Els anchors d'amagatall i checkpoint representen la posició del terra del rig, no la posició exacta de la càmera.
 
 ### Limitacions que s'han de validar en hardware
 
@@ -1873,7 +1575,7 @@ Els grups no són arbitraris: segueixen **el cicle de vida d'un projecte**, de d
 
 | Grup | Quan el fas servir | Freqüència |
 |---|---|---|
-| *(arrel)* Perfil de gènere | Al començar el projecte, per decidir quines mecàniques existeixen | Un cop |
+| `Configuration` | Consultar la configuració del projecte | Consulta |
 | `Setup` | Muntar l'esquelet: managers, jugador, menú principal, VR | Un cop per projecte |
 | `Create` | Autoria de contingut: tot el que omple una sala | Constantment |
 | `Demo` | Obrir els exemples o regenerar la vertical slice | Consulta |
@@ -1892,26 +1594,11 @@ Dins de `Create`, els subgrups es distingeixen per **com hi arriba el jugador**:
 | `Inventory` | Coses lligades als **objectes que portes** o al seu examen en 3D. |
 | `Triggers` | Volums que actuen **en entrar-hi**, sense que el jugador els accioni. |
 | `Flow` | **Progressió de la partida**: objectius i finals. No són contingut d'una sala sinó del joc. |
-| `Survival` | Mecàniques **restringides pel perfil de gènere**: només fan res si el flag corresponent està actiu. |
 
 Unity dibuixa **separadors** dins d'alguns submenús, i marquen un canvi de naturalesa:
 
 - A `Puzzles`, `Add Feedback To Selected Puzzle` queda separat perquè **no crea un puzle**: modifica el que tinguis seleccionat.
-- A `Demo`, `Create or Update Survival Horror Demo` queda separat de les entrades `Open ...` perquè **genera contingut**, no obre una escena.
 - A `Maintenance`, les dues entrades d'icones queden separades de les de scripts perduts: unes **generen** assets i les altres **reparen** escenes.
-
-### Perfil de gènere (arrel del menú)
-
-Quatre entrades sense submenú, perquè afecten tot el projecte. Escriuen a `Resources/GenreFeatureSettings.asset` i s'apliquen a la següent sessió de Play.
-
-| Entrada | Què fa |
-|---|---|
-| `Use Escape Room Profile` | Desactiva els dotze mòduls opcionals de survival. Els components es queden a les escenes però s'autodesactiven. |
-| `Use Survival Horror Profile` | Activa els dotze de cop. |
-| `Use Custom Hybrid Profile` | Deixa que triïs cada flag per separat a l'Inspector de l'asset. |
-| `Select Genre Feature Settings` | Localitza i selecciona l'asset al Project. |
-
-Els tres perfils mostren una marca de verificació al costat del que està actiu.
 
 ### Setup
 
@@ -1921,7 +1608,7 @@ Configuració inicial del projecte. Totes són **no destructives**: si el que ha
 |---|---|
 | `Instantiate Game Manager` | Col·loca el prefab de serveis persistents a l'escena activa. Si ja n'hi ha un, només el selecciona. |
 | `Instantiate PC Player` | Igual amb el jugador de PC. |
-| `Create or Update Main Menu Scene...` | Crea o reconstrueix l'escena `MainMenu` i genera els assets de configuració que falten. La posa primera, excepte si ja hi ha una `Intro` habilitada: llavors conserva `Intro → MainMenu`. Si l'escena ja existeix, demana confirmació abans de reemplaçar-la. |
+| `Create or Update Main Menu Scene...` | Crea el menú al costat del nivell obert o configura el que hi ha. |
 | `Configure OpenXR (PC + Android)` | Assigna el loader d'OpenXR i l'inicialització automàtica per a les dues plataformes. |
 | `Create or Update VR Player Prefab` | Regenera el rig de VR complet a partir dels Starter Assets oficials d'XRI. |
 | `Create VR Template Scene` | Crea una escena mínima executable en VR, amb simulador opcional per provar sense visor. |
@@ -1991,17 +1678,10 @@ Per canviar la mida del puzle lliscant, edita `Columns`/`Rows` al controlador: l
 | `Moving Hazard (Any Direction)` | Perill mòbil independent entre dos marcadors 3D, amb presets de paret, sostre, terra i laterals, i derrota opcional per contacte o destí. |
 | `Game Over Timer (HUD)` | Límit de temps independent, opcional i desable, amb etiqueta i visualització al HUD; activa Game Over en arribar a zero. |
 
-### Create > Survival
-
-| Entrada | Què fa |
-|---|---|
-| `Hiding Spot` | Amagatall amb punts d'entrada, sortida i inspecció ja col·locats. |
-
 ### Demo
 
 | Entrada | Què fa |
 |---|---|
-| `Create or Update Survival Horror Demo` | Construeix una vertical slice de survival sencera amb primitives pròpies del projecte (sense assets de tercers). |
 | `Open Main Menu` / `Open Showcase Museum` / `Open Locked Office` | Obren les escenes d'exemple. Unity ofereix desar els canvis abans de canviar d'escena. |
 
 ### Validation
@@ -2063,7 +1743,6 @@ Demostra:
 - una sala amb sostre mòbil i temporitzador HUD creats com a mecàniques independents;
 - portes i objectes;
 - llanterna i bateria;
-- cordura i esdeveniment de terror;
 - guardat/càrrega;
 - preparació VR.
 
@@ -2072,10 +1751,6 @@ Les ampliacions avançades són les sales 11 (`Room11_MultiStageChain`), 12 (`Ro
 ### LockedOffice
 
 És una sala més compacta orientada a mostrar un flux d'Escape Room encadenat, amb portes, keypad, caixa forta, objectes i persistència.
-
-### SurvivalHorrorDemo
-
-Vertical slice separada del tancament Escape Room. Demostra objectius encadenats, IA, amagatalls, checkpoints, evidència, traversal i final de partida. Conserva placeholders visuals que s'han de substituir en un producte final.
 
 ### VRTemplate
 
@@ -2267,7 +1942,7 @@ GameplayUIController.Instance?.ToggleInventory()
 
 - posa `MainMenu.unity` a l'índex 0, o a l'índex 1 darrere d'una `Intro.unity` habilitada;
 - comprova que està habilitada;
-- executa `Setup > Create or Update Main Menu Scene...` només si l'escena falta o està corrupta; reconstruir reemplaça el fitxer després de confirmar.
+- amb el nivell obert i desat, executa `Setup > Create or Update Main Menu Scene...` per configurar el menú del joc.
 
 ### Apareix “Display 1 — No cameras rendering” sobre el menú
 
@@ -2393,34 +2068,6 @@ GameplayUIController.Instance?.ShowSubtitle("Alguna cosa es mou darrere teu...")
 UIToolkitMenuController.Instance?.ShowPause();
 ```
 
-### Supervivència
-
-```csharp
-SanityController.Instance?.ApplyStress(10f);
-SanityController.Instance?.Recover(5f);
-horrorEventTrigger.TryTrigger();
-flashlightController.Toggle();
-flashlightController.TryReload();
-
-camcorder.SetCamcorderRaised(true);
-camcorder.SetNightVisionEnabled(true);
-camcorder.SetZoomed(true);
-bool evidenceRecorded = EvidenceJournal.Instance != null
-    && EvidenceJournal.Instance.IsRecorded("anomaly_subject");
-```
-
-La base jugable de Survival Horror es divideix en documents incrementals. La càmera equipable, les bateries independents, la gravació d'evidències, els controls PC/Quest i el procediment de substitució del model estan documentats amb exemples a `Documentation/SURVIVAL_HORROR_MILESTONE_06.md`.
-
-### Ritme i accessibilitat
-
-```csharp
-TensionDirector.Instance?.SuppressFor(10f);
-bool permes = TensionDirector.Instance?.RequestPermission(definition) ?? true;
-CameraShakeController.Instance?.Shake(.5f);
-bool assistenciaActiva = GameSettingsService.Instance != null
-    && GameSettingsService.Instance.Data.chaseAssistance;
-```
-
 ### Puzles nous
 
 ```csharp
@@ -2466,4 +2113,4 @@ La plantilla està dissenyada perquè el comprador construeixi contingut nou sen
 6. validar;
 7. provar sempre el recorregut complet `MainMenu → Partida → Pausa → MainMenu → Càrrega → Final`.
 
-Per a una consulta breu orientada a dissenyadors, consulta `UserManual.md`. Per a una introducció compacta a les APIs, consulta `PROGRAMMING_GUIDE.md`. L'estat verificat sala per sala i els bloquejadors de tancament es mantenen a `AUDITORIA_ESCAPE_ROOM_2026-08-09.md`.
+Per a una consulta breu orientada a dissenyadors, consulta `UserManual.md`. Per a una introducció compacta a les APIs, consulta `PROGRAMMING_GUIDE.md`.

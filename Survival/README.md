@@ -8,6 +8,6 @@ La [guia de Survival al repositori](Documentacio/GuiaInteractiva/README.md) cobr
 - **Projecte portable local:** `Exportacions/Survival-0.2.0-pcfix-2026-10-26/`, amb Common i Survival embeguts; exclòs de Git.
 - **Lliurament font local amb QA:** `PaquetsFonts/Survival-0.2.0-pcfix-2026-10-26-delivery.zip`; exclòs de Git i sense adjunt publicat a GitHub.
 
-La base canònica compartida és a [EscapeRoom/Framework/SharedPackages](../EscapeRoom/Framework/SharedPackages). `Unity/Packages/manifest.json` referencia aquella ubicació; no hi ha una segona còpia de manteniment. Per a un lliurament fora del repositori usa l'exportació portable o els ZIP. El QA visual continua pendent.
+El projecte utilitza el mòdul de [Survival](SharedPackages) i la [base comuna](../SharedPackages). L’exportació portable conté tots dos paquets.
 
 Les [darreres proves completes de Survival](../EscapeRoom/Framework/docs/QA_PC_2026-10-26.md) són del 26/10/2026 i registren 26/26 tests EditMode, 38/38 PlayMode i una build Windows correcta.

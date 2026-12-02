@@ -2,18 +2,18 @@
 
 El repositori està organitzat en **dues carpetes principals**, una per projecte:
 
-**Darrera versió del joc: [Escape Room 0.2.3](https://github.com/xavikai/EscapeRoomRevolt/releases/tag/escaperoom-v0.2.3)** · [Notes de la versió](EscapeRoom/Framework/RELEASE_NOTES_v0.2.3.md) ([0.2.2](EscapeRoom/Framework/RELEASE_NOTES_v0.2.2.md), [0.2.0](EscapeRoom/Framework/RELEASE_NOTES_v0.2.0.md)) · [Actualitzar des de 0.2.2](EscapeRoom/Framework/UPDATE_FROM_0.2.2.ca.md). Inclou demo Windows, projecte portable, guia revisada i sumes SHA-256.
+**Darrera versió del joc: [Escape Room 0.2.4](https://github.com/xavikai/EscapeRoomRevolt/releases/tag/escaperoom-v0.2.4)** · [Notes de la versió](EscapeRoom/Framework/RELEASE_NOTES_v0.2.4.md) ([0.2.3](EscapeRoom/Framework/RELEASE_NOTES_v0.2.3.md), [0.2.2](EscapeRoom/Framework/RELEASE_NOTES_v0.2.2.md), [0.2.0](EscapeRoom/Framework/RELEASE_NOTES_v0.2.0.md)) · [Actualitzar des de 0.2.3](EscapeRoom/Framework/UPDATE_FROM_0.2.3.ca.md). Inclou demo Windows, projecte portable, guia revisada i sumes SHA-256.
 
-**Guia d’Escape Room (CA/ES/EN/FR/RU), versió 0.2.3 del 25/11/2026** · [Descarrega l’HTML amb la versió 0.2.3](https://github.com/xavikai/EscapeRoomRevolt/releases/download/escaperoom-v0.2.3/guia-escape-room-0.2.3.html) · [Consulta-la en línia](https://xavikai.github.io/EscapeRoomRevolt/escape-room/).
+**Guia pas a pas d’Escape Room amb captures (CA/ES/EN/FR/RU), versió 0.2.4 del 02/12/2026** · [Descarrega l’HTML amb la versió 0.2.4](https://github.com/xavikai/EscapeRoomRevolt/releases/download/escaperoom-v0.2.4/guia-escape-room-0.2.4.html) · [Consulta-la en línia](https://xavikai.github.io/EscapeRoomRevolt/escape-room/).
 
 | Carpeta | Projecte Unity per editar | Demo Windows per provar sense Unity |
 |---|---|---|
-| [EscapeRoom](EscapeRoom/README.md) | [EscapeRoom/Unity](EscapeRoom/Unity) | [ZIP Escape Room](https://github.com/xavikai/EscapeRoomRevolt/releases/download/escaperoom-v0.2.3/EscapeRoom-0.2.3-windows.zip) |
+| [EscapeRoom](EscapeRoom/README.md) | [EscapeRoom/Unity](EscapeRoom/Unity) | [ZIP Escape Room](https://github.com/xavikai/EscapeRoomRevolt/releases/download/escaperoom-v0.2.4/EscapeRoom-0.2.4-windows.zip) |
 | [Survival](Survival/README.md) | [Survival/Unity](Survival/Unity) | Paquet local; encara sense release pròpia a GitHub |
 
 Cada carpeta conté `Unity/`, `Documentacio/`, `Exportacions/`, `PaquetsFonts/` i `Windows/`. Els ZIP i les exportacions són artefactes locals exclosos de Git. Extreu tot el ZIP Windows abans d'executar la demo.
 
-La **base comuna canònica**, les eines, la documentació tècnica i l'autoria Unity històrica es conserven a [EscapeRoom/Framework](EscapeRoom/Framework/README.md). Survival referencia els mateixos paquets; no se n'ha creat una segona còpia. Per treballar en les demos actuals, obre `EscapeRoom/Unity` o `Survival/Unity`, amb Unity 6000.4.9f1. La carpeta arrel ja no és un projecte Unity.
+La base comuna és a [SharedPackages](SharedPackages). El mòdul específic de Survival és a [Survival/SharedPackages](Survival/SharedPackages). Cada projecte Unity té les seves escenes i configuració. Les exportacions portables inclouen els seus paquets locals.
 
 [Detall de l'organització i mapa de rutes](EscapeRoom/Framework/docs/ORGANITZACIO_CARPETES_2026-10-26.md). [Validació d'Escape Room 0.2.1 del 9/11/2026](EscapeRoom/Framework/docs/validation/release-0.2.1.json): 26/26 tests EditMode, 34/34 PlayMode i build Windows correcta. El QA visual manual de PC i la comprovació amb maquinari VR continuen pendents.
 

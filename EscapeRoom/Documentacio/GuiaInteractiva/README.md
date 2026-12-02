@@ -1,5 +1,7 @@
 # Guia interactiva · Escape Room Revolt
 
+La guia de treball s’obre a l’[índex general](index.html#index). Segueix [projecte i primera escena](index.html#setup-project), [menú principal](index.html#setup-menu), [intro i logo](index.html#setup-intro) i [puzles i build](index.html#start/ph_C). El [feedback de botons, teclat i palanques](index.html#puzzle-feedback) té un apartat propi.
+
 Guia actualitzada el **25/11/2026** (versió 0.2.3). **[Descarrega l'HTML amb la versió 0.2.3](https://github.com/xavikai/EscapeRoomRevolt/releases/download/escaperoom-v0.2.3/guia-escape-room-0.2.3.html)** o [consulta la guia en línia](https://xavikai.github.io/EscapeRoomRevolt/escape-room/). Escriu un concepte a «Cerca a la guia» per anar directament al resultat. [Notes de la 0.2.3](../../Framework/RELEASE_NOTES_v0.2.3.md).
 
 Obre `index.html` en un navegador (doble clic). Necessita connexió a Internet per carregar three.js (cdnjs) i les tipografies. Les captures de Unity van incrustades dins del fitxer: es pot copiar sol. Clica una captura per ampliar-la.
@@ -7,6 +9,8 @@ Obre `index.html` en un navegador (doble clic). Necessita connexió a Internet p
 Idiomes: català, castellà, anglès, francès i rus (selector a la barra lateral). Les versions francesa i russa parteixen de traducció automàtica amb revisió dels menús i termes principals. Les captures de Unity conserven l'idioma original.
 
 **[Receptes pas a pas](index.html#rec):** configuració dels deu puzles i dels sistemes de la sala (incloent **Canonades (`PipePuzzle`)** amb explicació visual de `Row`, `Column`, `Open Sides`, `Starting Rotation Steps`, muntatge de les peces 3D amb `PipeTileButton` + `SteppedPositioner` i exemple 2×2, **Clau que obre una porta** i **Clavar un o diversos ganivets 3D a la diana** amb `GrabbablePiece.LockInPlace`) des de zero. Cada recepta indica què cal seleccionar, a quin panell es crea cada element i quina referència cal arrossegar a cada camp de l'Inspector. Inclou exemples per reduir els puzles, com passar de tres dianes a una.
+
+**[Llanterna](index.html#rec/rec_flashlight):** recepta nova per posar a la sala la llanterna de la plantilla (`Flashlight_Modular`). Explica que al perfil Escape Room cal activar-la a l'escena amb `Scene Feature Override` i revisa `Equippable Item`, `Flashlight Controller` i `Equipped Model Visibility`.
 
 **[Ampliar puzles](index.html#expand):** exemples per afegir llums, palanques, notes, dianes i encaixos. També indica com redimensionar o estendre els rodets, el tauler lliscant, les canonades, el teclat i els puzles encadenats.
 

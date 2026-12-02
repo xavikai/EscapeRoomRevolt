@@ -6,7 +6,7 @@
 
 **PC QA corrections (26 October 2026):** [confirmed fixes, tests and Windows rebuilds](docs/QA_PC_2026-10-26.md). TMP defaults are shipped, native desktop XR pre-init is disabled and Survival navigation is persisted. Validation remained headless; final visual reinspection is pending.
 
-**Independent Unity projects:** open [`EscapeRoom/Unity`](../Unity) or [`Survival/Unity`](../../Survival/Unity) in Unity 6000.4.9f1. Both consume the canonical source in `EscapeRoom/Framework/SharedPackages`; Survival is absent from the Escape Room installation. See [configuration, packages, validation and portable exports](docs/PROJECTES_INDEPENDENTS.md). `EscapeRoom/Framework` remains the historical authoring project. The [corrected Escape Room 0.2.1 ZIP validation](docs/validation/portable-release-0.2.1.json) covers a fresh import outside this repository, serialized resources, shaders, all 60 tests and a Windows build, and records the exact archive SHA-256. Survival's portable validation remains dated 26 October.
+**Independent Unity projects:** open [EscapeRoom/Unity](../Unity) or [Survival/Unity](../../Survival/Unity) with the version in the project’s `ProjectVersion.txt`. Both use [Revolt Common](../../SharedPackages). The [Survival module](../../Survival/SharedPackages) is installed only in Survival and the historical authoring project. See [configuration and portable exports](docs/PROJECTES_INDEPENDENTS.md).
 
 **[Interactive Escape Room guide](https://xavikai.github.io/EscapeRoomRevolt/escape-room/)** with a hands-on tour of the mechanics, menus and PC/VR players.
 

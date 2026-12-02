@@ -2,7 +2,7 @@
 
 **Idioma:** [castellano](ESCAPE_ROOM_QUICKSTART.md) · català · [English](ESCAPE_ROOM_QUICKSTART.en.md) · Receptes pas a pas: [RECEPTES.md](RECEPTES.md)
 
-Aquesta guia s'adreça a qui utilitza la plantilla per crear el seu propi joc. L'abast d'aquesta edició és **Escape Room per a PC i VR amb comandaments**. Survival Horror continua en desenvolupament i no forma part de la validació comercial d'aquesta edició. El resultat de les comprovacions és a [l'auditoria](../AUDITORIA_ESCAPE_ROOM_2026-09-09.md); la referència extensa és a [DOCUMENTACIO_COMPLETA.md](../DOCUMENTACIO_COMPLETA.md).
+Aquesta guia s'adreça a qui utilitza la plantilla per crear el seu propi joc. L'abast d'aquesta edició és **Escape Room per a PC i VR amb comandaments**.
 
 ## 1. Obrir el projecte i jugar la mostra
 
@@ -18,13 +18,12 @@ El museu PC conté 13 controladors de puzle (el tretzè és la sala 14, `LinkedL
 ## 2. Crear una habitació pròpia
 
 1. Crea una carpeta pròpia, per exemple `Assets/MyEscapeRoom`, i desa-hi la teva escena, les dades i l'art. Conserva les escenes de mostra com a referència.
-2. Selecciona `Configuration > Use Escape Room Profile`. Els museus inclouen una excepció local de llanterna per a la seva demostració de combinació; una escena nova no hereta aquesta excepció.
-3. Utilitza `Setup > Instantiate Game Manager` i el jugador PC, o instancia `Prefabs/Player_VR.prefab`. Hi ha d'haver un sol jugador actiu de la plataforma triada. Afegeix un terra amb collider, il·luminació i límits físics.
-4. Crea objectes amb el menú `Create`. Mantén components, colliders i esdeveniments a l'arrel lògica. Canvia l'art sota `ModelSocket` o el fill visual indicat pel prefab.
-5. Crea un `PuzzleDefinition` i un `HintData` propis per a cada puzle. Assigna la definició al controlador i les pistes a la definició. Escriu pistes graduals: context, indicació i solució.
-6. Comprova els IDs: cada entitat persistent ha de tenir un `SaveId` únic. Un `PuzzleDefinition.PersistentId` identifica el puzle en desar. Duplicar un objecte o una definició pot copiar-ne l'ID: revisa i canvia aquest ID abans d'utilitzar les dues còpies juntes. Reutilitza un `InventoryItemData` per a diverses unitats del mateix ítem; crea un altre `ItemId` per a un altre tipus d'objecte.
-7. Afegeix l'escena a la llista d'escenes habilitades de Build Profiles. Configura `Resources/GameFlowSettings.asset`: `First Gameplay Scene` per a Nova partida i `Main Menu Scene` per al retorn al menú. Utilitza noms únics o rutes completes.
-8. Valida l'escena i prova el recorregut de principi a fi, inclòs desar a mig de cada mecanisme, sortir i carregar.
+2. Utilitza `Setup > Instantiate Game Manager` i el jugador PC, o instancia `Prefabs/Player_VR.prefab`. Hi ha d'haver un sol jugador actiu de la plataforma triada. Afegeix un terra amb collider, il·luminació i límits físics.
+3. Crea objectes amb el menú `Create`. Mantén components, colliders i esdeveniments a l'arrel lògica. Canvia l'art sota `ModelSocket` o el fill visual indicat pel prefab.
+4. Crea un `PuzzleDefinition` i un `HintData` propis per a cada puzle. Assigna la definició al controlador i les pistes a la definició. Escriu pistes graduals: context, indicació i solució.
+5. Comprova els IDs: cada entitat persistent ha de tenir un `SaveId` únic. Un `PuzzleDefinition.PersistentId` identifica el puzle en desar. Duplicar un objecte o una definició pot copiar-ne l'ID: revisa i canvia aquest ID abans d'utilitzar les dues còpies juntes. Reutilitza un `InventoryItemData` per a diverses unitats del mateix ítem; crea un altre `ItemId` per a un altre tipus d'objecte.
+6. Afegeix l'escena a la llista d'escenes habilitades de Build Profiles. Configura `Resources/GameFlowSettings.asset`: `First Gameplay Scene` per a Nova partida i `Main Menu Scene` per al retorn al menú. Utilitza noms únics o rutes completes.
+7. Valida l'escena i prova el recorregut de principi a fi, inclòs desar a mig de cada mecanisme, sortir i carregar.
 
 ### Exemple: un codi que obre una porta
 
@@ -40,7 +39,7 @@ El museu PC conté 13 controladors de puzle (el tretzè és la sala 14, `LinkedL
 1. Al panell `Project`, crea la fitxa de la clau amb `Create > Escape Room Framework > Inventory > Item`. Posa un `Item Id` únic en minúscules (per exemple `clau_despatx`) i un `Display Name`.
 2. Afegeix l'asset a la llista `Items` de `Assets/_EscapeRoomTemplate/ScriptableObjects/DefaultItemCatalog.asset` perquè el sistema d'inventari i el desament la reconeguin.
 3. Col·loca la clau a l'escena amb `Escape Room Framework > Create > Interactables > Pickable Item` i arrossega l'asset al seu camp `Item Data`.
-4. Crea o selecciona la porta (`Escape Room Framework > Create > Interactables > Door`). Al component `Door`, marca `Is Locked` i escriu el mateix identificador (`clau_despatx`) a `Required Item Id`.
+4. Crea o selecciona la porta (`Escape Room Framework > Create > Interactables > Door, Cabinet or Drawer...`). Al component `Door`, marca `Is Locked` i escriu el mateix identificador (`clau_despatx`) a `Required Item Id`.
 5. Tria `Item Use Policy`: `Offer Compatible` (obre el selector al HUD quan prems `E` amb la clau a l'inventari) o `Auto Use Single` (desbloqueja i obre directament en prémer `E`). Marca `Consume Required Item` si la clau s'ha de gastar en obrir.
 6. Prova d'obrir sense clau, recollir la clau amb `E`, obrir la porta, desar amb `F5` i carregar amb `F9`: la clau recollida no ha de tornar a aparèixer i la porta ha de conservar l'estat.
 
@@ -114,7 +113,6 @@ El paquet Quest de `ReleaseBuilder` arrenca directament a `ShowcaseMuseumVR` i n
 | Idiomes | Revisar també notes, prompts, pistes, puzles i finals; el selector d'idioma no garanteix que tot el contingut propi estigui traduït. |
 | Paquet | Mantenir `.meta`, escenes, dades, prefabs, shaders, UI i les dependències necessàries. Excloure builds, memòries cau, logs i eines MCP del lliurament al comprador. |
 
-No eliminis la carpeta Survival de manera aïllada per empaquetar: actualment hi ha referències de compilació des de sistemes compartits. El perfil Escape Room en desactiva les funcions opcionals; separar físicament aquests assemblats requereix feina addicional.
 
 ### Matriu VR que s'ha d'omplir per dispositiu
 

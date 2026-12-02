@@ -12,9 +12,10 @@ for(const part of ['Assets','ProjectSettings','README.md','product-inventory.jso
 const manifest=JSON.parse(fs.readFileSync(source+'/Packages/manifest.json','utf8'));
 const packages=[];
 for(const name of Object.keys(manifest.dependencies).filter(name=>name.startsWith('com.xavikai.revolt.'))){
- copy('SharedPackages/'+name,output+'/Packages/'+name);
+ const sourcePackage=layout.packagePath(name);
+ copy(sourcePackage,output+'/Packages/'+name);
  manifest.dependencies[name]='file:'+name;
- const packageJson=fs.readFileSync('SharedPackages/'+name+'/package.json');
+ const packageJson=fs.readFileSync(sourcePackage+'/package.json');
  packages.push({name,version:JSON.parse(packageJson).version,manifestSha256:crypto.createHash('sha256').update(packageJson).digest('hex')});
 }
 fs.mkdirSync(output+'/Packages',{recursive:true});
@@ -24,5 +25,6 @@ const lock=JSON.parse(fs.readFileSync(source+'/Packages/packages-lock.json','utf
 for(const packageEntry of packages)delete lock.dependencies[packageEntry.name];
 fs.writeFileSync(output+'/Packages/packages-lock.json',JSON.stringify(lock,null,2)+'\n');
 fs.writeFileSync(output+'/EXPORT.json',JSON.stringify({product:name,packages,sourceLayout:'Embedded UPM packages; no reference to the source repository. No Library, logs, builds or private MCP tools included.'},null,2)+'\n');
-fs.writeFileSync(output+'/README.md','# '+name+' — portable Unity project\n\nOpen this folder with Unity 6000.4.9f1. Framework packages are embedded under Packages and require no access to the source repository. External Unity dependencies resolve through the included manifest and lock. See docs/SEPARACIO_PROJECTES.md for product configuration and EXPORT.json for package versions. This is a delivery snapshot; maintain source changes in the canonical repository packages.\n');
+const editorVersion=fs.readFileSync(source+'/ProjectSettings/ProjectVersion.txt','utf8').match(/^m_EditorVersion:\s*(\S+)/m)?.[1];
+fs.writeFileSync(output+'/README.md','# '+name+' - portable Unity project\n\nOpen this folder with Unity '+editorVersion+'. Framework packages are embedded under Packages and require no access to the source repository. External Unity dependencies resolve through the included manifest and lock. See EXPORT.json for package versions.\n');
 console.log(output);

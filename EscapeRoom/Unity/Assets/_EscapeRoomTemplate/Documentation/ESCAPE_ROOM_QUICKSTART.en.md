@@ -2,7 +2,7 @@
 
 **Language:** [castellano](ESCAPE_ROOM_QUICKSTART.md) · [català](ESCAPE_ROOM_QUICKSTART.ca.md) · English · Step-by-step recipes: [RECIPES.md](RECIPES.md)
 
-This guide is for anyone using the template to create their own game. The scope of this edition is **Escape Room for PC and VR with controllers**. Survival Horror is still in development and is not part of this edition's commercial validation. The results of the checks are in [the audit](../AUDITORIA_ESCAPE_ROOM_2026-09-09.md); the extended reference is in [DOCUMENTACIO_COMPLETA.md](../DOCUMENTACIO_COMPLETA.md).
+This guide is for anyone using the template to create their own game. The scope of this edition is **Escape Room for PC and VR with controllers**.
 
 ## 1. Opening the project and playing the sample
 
@@ -18,13 +18,12 @@ The PC museum contains 13 puzzle controllers (the thirteenth is room 14, `Linked
 ## 2. Creating your own room
 
 1. Create a folder of your own, for example `Assets/MyEscapeRoom`, and keep your scene, data and art there. Keep the sample scenes as a reference.
-2. Select `Configuration > Use Escape Room Profile`. The museums include a local flashlight exception for their combination demo; a new scene does not inherit that exception.
-3. Use `Setup > Instantiate Game Manager` and the PC player, or instantiate `Prefabs/Player_VR.prefab`. There must be only one active player for the chosen platform. Add a floor with a collider, lighting and physical boundaries.
-4. Create objects with the `Create` menu. Keep components, colliders and events on the logical root. Change the art under `ModelSocket` or the visual child indicated by the prefab.
-5. Create your own `PuzzleDefinition` and `HintData` for each puzzle. Assign the definition to the controller and the hints to the definition. Write gradual hints: context, pointer and solution.
-6. Check IDs: every persistent entity must have a unique `SaveId`. A `PuzzleDefinition.PersistentId` identifies the puzzle when saving. Duplicating an object or a definition can copy its ID: review and change that ID before using both copies together. Reuse one `InventoryItemData` for several units of the same item; create a different `ItemId` for a different type of object.
-7. Add the scene to the list of enabled scenes in Build Profiles. Configure `Resources/GameFlowSettings.asset`: `First Gameplay Scene` for New Game and `Main Menu Scene` for returning to the menu. Use unique names or full paths.
-8. Validate the scene and test the whole playthrough from start to finish, including saving midway through each mechanism, quitting and loading.
+2. Use `Setup > Instantiate Game Manager` and the PC player, or instantiate `Prefabs/Player_VR.prefab`. There must be only one active player for the chosen platform. Add a floor with a collider, lighting and physical boundaries.
+3. Create objects with the `Create` menu. Keep components, colliders and events on the logical root. Change the art under `ModelSocket` or the visual child indicated by the prefab.
+4. Create your own `PuzzleDefinition` and `HintData` for each puzzle. Assign the definition to the controller and the hints to the definition. Write gradual hints: context, pointer and solution.
+5. Check IDs: every persistent entity must have a unique `SaveId`. A `PuzzleDefinition.PersistentId` identifies the puzzle when saving. Duplicating an object or a definition can copy its ID: review and change that ID before using both copies together. Reuse one `InventoryItemData` for several units of the same item; create a different `ItemId` for a different type of object.
+6. Add the scene to the list of enabled scenes in Build Profiles. Configure `Resources/GameFlowSettings.asset`: `First Gameplay Scene` for New Game and `Main Menu Scene` for returning to the menu. Use unique names or full paths.
+7. Validate the scene and test the whole playthrough from start to finish, including saving midway through each mechanism, quitting and loading.
 
 ### Example: a code that opens a door
 
@@ -40,7 +39,7 @@ The PC museum contains 13 puzzle controllers (the thirteenth is room 14, `Linked
 1. In the `Project` panel, create the key asset with `Create > Escape Room Framework > Inventory > Item`. Set a unique lowercase `Item Id` (for example `office_key`) and a `Display Name`.
 2. Add the asset to the `Items` list of `Assets/_EscapeRoomTemplate/ScriptableObjects/DefaultItemCatalog.asset` so the inventory and save system recognize it.
 3. Place the key in the scene with `Escape Room Framework > Create > Interactables > Pickable Item` and drag the asset into its `Item Data` field.
-4. Create or select the door (`Escape Room Framework > Create > Interactables > Door`). On the `Door` component, tick `Is Locked` and enter the exact same identifier (`office_key`) in `Required Item Id`.
+4. Create or select the door (`Escape Room Framework > Create > Interactables > Door, Cabinet or Drawer...`). On the `Door` component, tick `Is Locked` and enter the exact same identifier (`office_key`) in `Required Item Id`.
 5. Choose `Item Use Policy`: `Offer Compatible` (opens the HUD selector when pressing `E` while carrying the key) or `Auto Use Single` (unlocks and opens immediately on pressing `E`). Tick `Consume Required Item` if the key should be consumed on use.
 6. Test trying to open without the key, picking up the key with `E`, opening the door, saving with `F5` and loading with `F9`: the picked-up key must not respawn and the door must keep its state.
 
@@ -114,7 +113,6 @@ The Quest package from `ReleaseBuilder` starts directly in `ShowcaseMuseumVR` an
 | Languages | Also review notes, prompts, hints, puzzles and endings; the language selector does not guarantee that all your own content is translated. |
 | Package | Keep `.meta` files, scenes, data, prefabs, shaders, UI and required dependencies. Exclude builds, caches, logs and MCP tools from the delivery to the buyer. |
 
-Do not remove the Survival folder on its own when packaging: there are currently compile-time references from shared systems. The Escape Room profile disables its optional features; physically separating those assemblies requires additional work.
 
 ### VR matrix to be filled in per device
 

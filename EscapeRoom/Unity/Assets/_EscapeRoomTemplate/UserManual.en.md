@@ -2,15 +2,14 @@
 
 **Language:** [castellano](UserManual.md) · [català](UserManual.ca.md) · English
 
-**Start here:** [practical guide to PC/VR Escape Rooms](Documentation/ESCAPE_ROOM_QUICKSTART.en.md), the [step-by-step recipes for each mechanic](Documentation/RECIPES.md), saving, VR preparation and the acceptance matrix. See [the September 9, 2026 audit](AUDITORIA_ESCAPE_ROOM_2026-09-09.md) for the current results; the August report is historical.
+**Start here:** [practical guide to PC/VR Escape Rooms](Documentation/ESCAPE_ROOM_QUICKSTART.en.md), the [step-by-step recipes for each mechanic](Documentation/RECIPES.md), saving, VR preparation and the acceptance matrix.
 
-This guide covers the designer workflow. The architecture and APIs are documented in [PROGRAMMING_GUIDE.md](PROGRAMMING_GUIDE.md). The exhaustive reference, with tutorials, examples and troubleshooting, is in [DOCUMENTACIO_COMPLETA.md](DOCUMENTACIO_COMPLETA.md). The historical room-by-room walkthrough is in [AUDITORIA_ESCAPE_ROOM_2026-08-09.md](AUDITORIA_ESCAPE_ROOM_2026-08-09.md). To learn the template hands-on, open the interactive guide [`docs/guia/index.html`](https://github.com/xavikai/EscapeRoomRevolt/releases/download/escaperoom-v0.2.1/guia-escape-room-0.2.1.html) (Catalan, Spanish and English).
+This guide covers the designer workflow. The architecture and APIs are documented in [PROGRAMMING_GUIDE.md](PROGRAMMING_GUIDE.md). The exhaustive reference, with tutorials, examples and troubleshooting, is in [DOCUMENTACIO_COMPLETA.md](DOCUMENTACIO_COMPLETA.md). To learn the template hands-on, open the interactive guide [`docs/guia/index.html`](https://github.com/xavikai/EscapeRoomRevolt/releases/download/escaperoom-v0.2.1/guia-escape-room-0.2.1.html) (Catalan, Spanish and English).
 
 ## 1. Framework menu
 
 All supported tools are under `Escape Room Framework`:
 
-- `Configuration`: selects the Escape Room profile, the Survival Horror profile or a custom combination.
 - `Setup`: installs safe instances of the Game Manager or player and generates the platform scenes/prefabs.
 - `Create`: creates interactables, puzzles, examine hotspots, triggers and flow components without modifying other objects. `Multi-Stage Puzzle` creates a group of two physically separate, visible puzzles; the list accepts as many puzzles as needed and lets them be completed in free or mandatory order before activating a single door or mechanism. `Number Wheels Puzzle` opens a configurator to choose between 2 and 8 wheels and define the combination. It can later be resized from `NumberWheelsPuzzleAuthoring > Rebuild wheels and layout`; the housing, title, conditions, buttons and camera adapt without losing the puzzle definition or events. On PC, the focused view opens and you left-click on ▲/▼; `E` only opens the panel or acts as an alternative interaction. In VR, the equivalent ▲/▼ controls are used with the trigger. In `Create > Flow`, `Moving Hazard (Any Direction)` separately creates a wall, ceiling, floor, platform or volume that moves between two 3D markers, while `Game Over Timer (HUD)` creates an optional time limit shown in the interface. `Pipe Puzzle` still requires its interactive presentation to be completed.
 - Both `MovingHazard.StartHazard` and `GameOverTimer.StartTimer` can be connected from the Inspector to a switch (`InteractableTrigger`) or to a walk-through zone (`EventTriggerZone`). The zone supports tag filtering, single-use mode, enter/exit events and re-arming via `ResetZone`.
@@ -21,15 +20,9 @@ All supported tools are under `Escape Room Framework`:
 
 The old destructive generators and the automatic package installation are no longer part of the menu.
 
-### Choosing the project genre
+### The flashlight
 
-- `Configuration/Use Escape Room Profile`: keeps interaction, inventory, puzzles, hints, objectives, endings, Save/Load, PC and VR. Disables and hides the flashlight, battery, stability/sanity and horror events.
-- `Configuration/Use Survival Horror Profile`: enables all the common mechanics plus the flashlight, sanity and horror events.
-- `Configuration/Use Custom Hybrid Profile`: lets you choose `Flashlight`, `Sanity` and `Horror Events` individually in `GenreFeatureSettings.asset`.
-
-The demo scenes `ShowcaseMuseum` and `ShowcaseMuseumVR` include a local exception for the flashlight, because room 3 demonstrates combining an empty flashlight with batteries. That is why the flashlight works in those scenes even with the `Escape Room` profile; new scenes still follow the profile and do not enable the flashlight unless `Custom Hybrid` is used.
-
-The change takes effect the next time you enter Play. Optional components can remain in scenes and prefabs: the profile prevents them from running or appearing in the UI when they do not apply.
+The flashlight is off in new scenes. To use it in a room, add `Scene Feature Override` to an active object in the scene and tick `Flashlight`. The sample museums (`ShowcaseMuseum` and `ShowcaseMuseumVR`) already have it because room 3 demonstrates combining an empty flashlight with batteries.
 
 ## 2. Playable scene
 
@@ -158,9 +151,6 @@ Readable notes (`Is Readable`) use the inventory's text reader and do not need a
 - Q: drop a held physical object.
 - G: drop equipment.
 - H: request a hint.
-- Left Alt + A/D: lean in Survival Horror.
-- X: look back in Survival Horror.
-- V while running forward: slide in Survival Horror.
 - Esc: close the current panel or pause.
 - F5/F9: quick save/load.
 
@@ -180,17 +170,9 @@ The main controls can be remapped during the game from `Ajustes > Controles` (Se
 
 The VR prefab is generated by the installed version of XRI and includes adapters for hands, haptics and 3D UI Toolkit. Controller/hand models are replaced under their `ModelSocket`.
 
-## 8. Accessibility and horror pacing
+## 8. Accessibility
 
-From the game's own settings menu (not the Editor's), the player can enable:
-
-- reduced flashes, camera shake and loud sounds;
-- chase assistance (the enemy is somewhat slower and forgets sooner);
-- gore reduction, available as an option even though the base template does not include any gore content yet.
-
-None of these options replaces the difficulty setting: they are independent, so a player can combine `Nightmare` with `chaseAssistance` if needed.
-
-If you add a `TensionDirector` to the scene, it limits how many horror events can fire in a row (global cooldown and budget per time window), on top of each event's own cooldown. It is optional: without it, everything works as before.
+In Settings, enable subtitles, high contrast, or reduced head bob.
 
 ## 9. Publishing
 

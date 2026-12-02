@@ -228,7 +228,7 @@
       "url": "https://packages.unity.com"
     },
     "com.xavikai.revolt.common": {
-      "version": "file:../SharedPackages/com.xavikai.revolt.common",
+      "version": "file:../../../SharedPackages/com.xavikai.revolt.common",
       "depth": 0,
       "source": "local",
       "dependencies": {
@@ -241,7 +241,7 @@
       }
     },
     "com.xavikai.revolt.survival": {
-      "version": "file:../SharedPackages/com.xavikai.revolt.survival",
+      "version": "file:../../../Survival/SharedPackages/com.xavikai.revolt.survival",
       "depth": 0,
       "source": "local",
       "dependencies": {
